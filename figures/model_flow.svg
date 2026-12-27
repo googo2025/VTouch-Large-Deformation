@@ -20,7 +20,7 @@
 <rect x="902" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
 <text x="1088.0" y="231.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">当前与初压特征</text>
 <text x="1088.0" y="273.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">首次过阈值时保存</text>
-<text x="1088.0" y="310.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">释放后清除初压记忆</text>
+<text x="1088.0" y="310.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">低于下阈值清除记忆</text>
 <rect x="454" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
 <text x="640.0" y="231.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">共享编码器</text>
 <text x="640.0" y="273.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">方向对齐后共享权重</text>
@@ -28,7 +28,7 @@
 <rect x="6" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
 <text x="192.0" y="231.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">中心位置融合</text>
 <text x="192.0" y="273.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">仅更新轴向及周向中心</text>
-<text x="192.0" y="310.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">当前帧决定其他分量</text>
+<text x="192.0" y="310.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">其余取当前支路输出</text>
 <polyline points="902,260 830,260" fill="none" stroke="#026e68" stroke-width="3"/>
 <polygon fill="#026e68" points="830,260 844.4929168750116,251.1143171081788 844.4929168750116,268.8856828918212"/>
 <polyline points="454,260 382,260" fill="none" stroke="#026e68" stroke-width="3"/>
