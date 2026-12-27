@@ -1,0 +1,14 @@
+﻿fold,body_training,body_testing,cap_training,cap_testing,cap_primary,shared_cap_videos,body_strong
+record0,352,176,268,119,73,0,4
+record1,352,176,252,135,83,0,4
+record2,352,176,254,133,84,0,3
+station0,325,203,242,145,94,5,4
+station1,399,129,242,145,96,5,3
+station2,332,196,290,97,50,5,4
+angle0,330,198,202,185,115,0,11
+angle1,401,127,322,65,41,0,0
+angle2,423,105,321,66,42,0,0
+angle3,430,98,316,71,42,0,0
+tilt0,528,0,339,48,31,0,0
+tilt1,528,0,115,272,167,0,0
+tilt2,528,0,320,67,42,0,0

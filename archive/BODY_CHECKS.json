@@ -1,0 +1,151 @@
+{
+  "scope": "GS144 cylinder and GS162 outer body",
+  "summary": {
+    "full": {
+      "records": 528,
+      "plans": 14,
+      "A_deg": [
+        0.0,
+        30.0,
+        60.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        300.0,
+        330.0
+      ],
+      "Y_mm": [
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0
+      ],
+      "modes": {
+        "press": 506,
+        "z_path": 22
+      },
+      "zero": 101,
+      "streams": {
+        "sensor_frames": 528,
+        "side_frames": 288,
+        "oak_pairs": 63
+      },
+      "counts": {
+        "sensor_frames": 76328,
+        "side_frames": 142466,
+        "oak_pairs": 7222,
+        "retained_count": 67919,
+        "stage_rows": 12650,
+        "n_events": 3850
+      }
+    },
+    "20261126": {
+      "records": 465,
+      "plans": 12,
+      "A_deg": [
+        0.0,
+        30.0,
+        60.0,
+        90.0,
+        120.0,
+        150.0,
+        180.0,
+        210.0,
+        240.0,
+        270.0,
+        300.0,
+        330.0
+      ],
+      "Y_mm": [
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0
+      ],
+      "modes": {
+        "press": 465
+      },
+      "zero": 94,
+      "streams": {
+        "sensor_frames": 465,
+        "side_frames": 225,
+        "oak_pairs": 0
+      },
+      "counts": {
+        "sensor_frames": 61906,
+        "side_frames": 95745,
+        "oak_pairs": 0,
+        "retained_count": 53497,
+        "stage_rows": 10695,
+        "n_events": 3255
+      }
+    },
+    "20261209": {
+      "records": 63,
+      "plans": 2,
+      "A_deg": [
+        0.0
+      ],
+      "Y_mm": [
+        65.0,
+        70.0,
+        75.0,
+        80.0,
+        85.0,
+        90.0,
+        95.0,
+        100.0,
+        105.0
+      ],
+      "modes": {
+        "press": 41,
+        "z_path": 22
+      },
+      "zero": 7,
+      "streams": {
+        "sensor_frames": 63,
+        "side_frames": 63,
+        "oak_pairs": 63
+      },
+      "counts": {
+        "sensor_frames": 14422,
+        "side_frames": 46721,
+        "oak_pairs": 7222,
+        "retained_count": 14422,
+        "stage_rows": 1955,
+        "n_events": 595
+      }
+    }
+  },
+  "raw_status": {
+    "filtered": 1766,
+    "exact": 2286
+  },
+  "source_sha256": {
+    "gs144_20261226/cyl/trials.json": "d46df0dff8df4e8a7926673c1e794044cec1f4ad77e93a88c8566ea87314d6a1",
+    "gs144_20261226/cyl/ranges.json": "e794cacdc0f08e6ccfcb08934e12ed8403f056d250b89f20749ebb71f533bcfa",
+    "gs162_20261227/approach/outer/folds.json": "919de1ae03c3b46d348844ed04c7f9e802f86b8d57986736600ef8f1c8414743"
+  },
+  "checks": [
+    "GS144 trials hash index and per-trial ranges matched GS162 body subset by j",
+    "GS162 station, angle and record train/test sets agree with fold mapping",
+    "One completed task per trial and per selected plan unit",
+    "A/B angles, tip, nominal motion and task associations agree",
+    "For each recorded camera each frame ID and t_perf_ns match the frame index and increase strictly",
+    "All retained GS144 sensor frame IDs and perf clocks agree exactly with originals",
+    "No visible actual shell indentation or force entries in raw frame tables"
+  ]
+}

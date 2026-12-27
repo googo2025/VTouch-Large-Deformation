@@ -1,0 +1,1711 @@
+{
+  "format_version": 1,
+  "seed": 144003,
+  "weights": [
+    {
+      "fold": "record0",
+      "stage": 145,
+      "role": "parent",
+      "file": "gs145_record0.npz",
+      "source": "gs145_20261226/run/fit/record0/whole/final.pt",
+      "checkpoint_sha256": "059bb2b24b7030e42c1654e73d6c2f6cf892d093299beb78f0a7d9f3196aabb5",
+      "parent_sha256": null,
+      "epochs": 32,
+      "parameters": 178112
+    },
+    {
+      "fold": "record0",
+      "stage": 162,
+      "role": "student",
+      "file": "gs162_record0.npz",
+      "source": "gs162_20261227/approach/outer/fit/record0/whole/final.pt",
+      "checkpoint_sha256": "1717396a31bcdcb6b4290d094d01cc26283c96b0ff8d241a9f49578f7adacb7c",
+      "parent_sha256": "059bb2b24b7030e42c1654e73d6c2f6cf892d093299beb78f0a7d9f3196aabb5",
+      "epochs": 16,
+      "parameters": 179532
+    },
+    {
+      "fold": "record1",
+      "stage": 145,
+      "role": "parent",
+      "file": "gs145_record1.npz",
+      "source": "gs145_20261226/run/fit/record1/whole/final.pt",
+      "checkpoint_sha256": "41235578204610d2120c2ed5cf36db3bad1d24116025332c7d9f56a55f0cc0e4",
+      "parent_sha256": null,
+      "epochs": 32,
+      "parameters": 178112
+    },
+    {
+      "fold": "record1",
+      "stage": 162,
+      "role": "student",
+      "file": "gs162_record1.npz",
+      "source": "gs162_20261227/approach/outer/fit/record1/whole/final.pt",
+      "checkpoint_sha256": "48ec6d8f8c99ecf9b5702e980e149c5a48515265c4f2511864c18379077e870c",
+      "parent_sha256": "41235578204610d2120c2ed5cf36db3bad1d24116025332c7d9f56a55f0cc0e4",
+      "epochs": 16,
+      "parameters": 179532
+    },
+    {
+      "fold": "record2",
+      "stage": 145,
+      "role": "parent",
+      "file": "gs145_record2.npz",
+      "source": "gs145_20261226/run/fit/record2/whole/final.pt",
+      "checkpoint_sha256": "a4a582b5f1afd8f78c186370ed20e2aef4fe13ac4700e49555d5636d4d958f3b",
+      "parent_sha256": null,
+      "epochs": 32,
+      "parameters": 178112
+    },
+    {
+      "fold": "record2",
+      "stage": 162,
+      "role": "student",
+      "file": "gs162_record2.npz",
+      "source": "gs162_20261227/approach/outer/fit/record2/whole/final.pt",
+      "checkpoint_sha256": "6081616efe24ce11924402b6171c3ea05af809425f9dd827132f34d3f929fbd5",
+      "parent_sha256": "a4a582b5f1afd8f78c186370ed20e2aef4fe13ac4700e49555d5636d4d958f3b",
+      "epochs": 16,
+      "parameters": 179532
+    },
+    {
+      "fold": "tilt2",
+      "stage": 145,
+      "role": "parent",
+      "file": "gs145_tilt2.npz",
+      "source": "gs145_20261226/run/fit/tilt2/whole/final.pt",
+      "checkpoint_sha256": "be0a7bb28b9dd8c2490a98bf647ba83274864eb00d49bda4ae4712f6a2644485",
+      "parent_sha256": null,
+      "epochs": 32,
+      "parameters": 178112
+    },
+    {
+      "fold": "tilt2",
+      "stage": 162,
+      "role": "student",
+      "file": "gs162_tilt2.npz",
+      "source": "gs162_20261227/approach/outer/fit/tilt2/whole/final.pt",
+      "checkpoint_sha256": "d38b1e058dd9e6d040637dc4358d600c31ba60051c2251321636585069a159c5",
+      "parent_sha256": "be0a7bb28b9dd8c2490a98bf647ba83274864eb00d49bda4ae4712f6a2644485",
+      "epochs": 16,
+      "parameters": 179532
+    }
+  ],
+  "folds": {
+    "record0": {
+      "body": {
+        "n_train": 352,
+        "test": [
+          10,
+          13,
+          16,
+          20,
+          23,
+          25,
+          28,
+          31,
+          35,
+          39,
+          40,
+          43,
+          48,
+          51,
+          52,
+          55,
+          70,
+          72,
+          77,
+          78,
+          82,
+          83,
+          87,
+          90,
+          92,
+          95,
+          100,
+          102,
+          106,
+          107,
+          111,
+          113,
+          124,
+          125,
+          129,
+          131,
+          135,
+          139,
+          142,
+          143,
+          146,
+          151,
+          153,
+          154,
+          160,
+          162,
+          164,
+          168,
+          178,
+          181,
+          182,
+          183,
+          189,
+          191,
+          194,
+          197,
+          200,
+          202,
+          208,
+          211,
+          212,
+          217,
+          219,
+          223,
+          230,
+          234,
+          236,
+          237,
+          244,
+          246,
+          250,
+          252,
+          258,
+          259,
+          263,
+          264,
+          267,
+          269,
+          274,
+          275,
+          284,
+          288,
+          293,
+          295,
+          297,
+          300,
+          305,
+          307,
+          308,
+          311,
+          315,
+          316,
+          320,
+          328,
+          329,
+          344,
+          351,
+          358,
+          363,
+          369,
+          375,
+          380,
+          392,
+          405,
+          411,
+          416,
+          428,
+          435,
+          449,
+          456,
+          462,
+          463,
+          467,
+          469,
+          472,
+          478,
+          480,
+          483,
+          487,
+          490,
+          493,
+          501,
+          506,
+          514,
+          515,
+          519,
+          524,
+          525,
+          533,
+          536,
+          537,
+          543,
+          545,
+          555,
+          561,
+          568,
+          572,
+          573,
+          580,
+          585,
+          586,
+          590,
+          596,
+          597,
+          610,
+          616,
+          622,
+          627,
+          629,
+          635,
+          638,
+          645,
+          646,
+          650,
+          654,
+          1218,
+          1220,
+          1223,
+          1227,
+          1235,
+          1236,
+          1241,
+          1244,
+          1248,
+          1250,
+          1255,
+          1256,
+          1259,
+          1262,
+          1270,
+          1273,
+          1277,
+          1279,
+          1284,
+          1285,
+          1289
+        ]
+      },
+      "cap": {
+        "n_train": 268,
+        "test": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          200,
+          201,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217,
+          218,
+          219,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          244,
+          245,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          256,
+          257,
+          258,
+          260,
+          261,
+          262,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274
+        ]
+      }
+    },
+    "record1": {
+      "body": {
+        "n_train": 352,
+        "test": [
+          12,
+          15,
+          17,
+          19,
+          22,
+          26,
+          29,
+          32,
+          34,
+          36,
+          44,
+          45,
+          49,
+          50,
+          53,
+          56,
+          71,
+          73,
+          75,
+          76,
+          81,
+          85,
+          88,
+          89,
+          94,
+          97,
+          98,
+          101,
+          108,
+          109,
+          114,
+          115,
+          123,
+          126,
+          130,
+          133,
+          134,
+          136,
+          140,
+          144,
+          147,
+          148,
+          155,
+          156,
+          159,
+          161,
+          166,
+          167,
+          176,
+          180,
+          186,
+          187,
+          188,
+          193,
+          198,
+          199,
+          203,
+          204,
+          206,
+          207,
+          214,
+          216,
+          220,
+          222,
+          231,
+          235,
+          238,
+          240,
+          242,
+          247,
+          248,
+          249,
+          254,
+          256,
+          262,
+          265,
+          268,
+          271,
+          273,
+          277,
+          286,
+          287,
+          290,
+          294,
+          296,
+          301,
+          302,
+          304,
+          309,
+          310,
+          314,
+          317,
+          321,
+          323,
+          327,
+          338,
+          345,
+          350,
+          356,
+          362,
+          374,
+          382,
+          393,
+          398,
+          410,
+          418,
+          422,
+          429,
+          450,
+          453,
+          459,
+          460,
+          464,
+          468,
+          470,
+          474,
+          476,
+          477,
+          482,
+          488,
+          491,
+          500,
+          508,
+          509,
+          512,
+          518,
+          526,
+          527,
+          531,
+          532,
+          540,
+          541,
+          544,
+          556,
+          563,
+          567,
+          569,
+          574,
+          578,
+          584,
+          588,
+          592,
+          594,
+          599,
+          600,
+          608,
+          615,
+          621,
+          626,
+          632,
+          639,
+          641,
+          648,
+          651,
+          655,
+          1217,
+          1222,
+          1225,
+          1226,
+          1238,
+          1239,
+          1240,
+          1242,
+          1243,
+          1249,
+          1254,
+          1263,
+          1267,
+          1268,
+          1276,
+          1281,
+          1282,
+          1283,
+          1287,
+          1288,
+          1290
+        ]
+      },
+      "cap": {
+        "n_train": 252,
+        "test": [
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          106,
+          107,
+          108,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          379,
+          380,
+          381,
+          382,
+          383,
+          384,
+          385,
+          386,
+          387,
+          388,
+          390,
+          391,
+          392,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          402,
+          404,
+          406,
+          407,
+          408,
+          410,
+          411,
+          412,
+          414,
+          415,
+          416,
+          418,
+          419,
+          420,
+          422,
+          423,
+          424
+        ]
+      }
+    },
+    "record2": {
+      "body": {
+        "n_train": 352,
+        "test": [
+          11,
+          14,
+          18,
+          21,
+          24,
+          27,
+          30,
+          33,
+          37,
+          38,
+          41,
+          42,
+          46,
+          47,
+          54,
+          57,
+          68,
+          69,
+          74,
+          79,
+          80,
+          84,
+          86,
+          91,
+          93,
+          96,
+          99,
+          103,
+          104,
+          105,
+          110,
+          112,
+          122,
+          127,
+          128,
+          132,
+          137,
+          138,
+          141,
+          145,
+          149,
+          150,
+          152,
+          157,
+          158,
+          163,
+          165,
+          169,
+          177,
+          179,
+          184,
+          185,
+          190,
+          192,
+          195,
+          196,
+          201,
+          205,
+          209,
+          210,
+          213,
+          215,
+          218,
+          221,
+          232,
+          233,
+          239,
+          241,
+          243,
+          245,
+          251,
+          253,
+          255,
+          257,
+          260,
+          261,
+          266,
+          270,
+          272,
+          276,
+          285,
+          289,
+          291,
+          292,
+          298,
+          299,
+          303,
+          306,
+          312,
+          313,
+          318,
+          319,
+          322,
+          326,
+          339,
+          346,
+          352,
+          357,
+          364,
+          370,
+          376,
+          381,
+          399,
+          404,
+          417,
+          423,
+          430,
+          434,
+          452,
+          458,
+          461,
+          465,
+          466,
+          471,
+          473,
+          479,
+          481,
+          484,
+          485,
+          489,
+          492,
+          502,
+          507,
+          513,
+          520,
+          521,
+          528,
+          530,
+          534,
+          538,
+          539,
+          542,
+          554,
+          560,
+          562,
+          566,
+          575,
+          579,
+          581,
+          587,
+          591,
+          593,
+          598,
+          601,
+          609,
+          614,
+          620,
+          628,
+          633,
+          634,
+          640,
+          644,
+          647,
+          652,
+          653,
+          1219,
+          1221,
+          1224,
+          1228,
+          1237,
+          1245,
+          1246,
+          1247,
+          1251,
+          1252,
+          1253,
+          1258,
+          1260,
+          1261,
+          1264,
+          1269,
+          1271,
+          1272,
+          1278,
+          1280,
+          1286
+        ]
+      },
+      "cap": {
+        "n_train": 254,
+        "test": [
+          125,
+          126,
+          127,
+          131,
+          132,
+          133,
+          134,
+          135,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          165,
+          166,
+          167,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288,
+          289,
+          290,
+          291,
+          292,
+          293,
+          294,
+          295,
+          296,
+          297,
+          298,
+          299,
+          300,
+          301,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          308,
+          309,
+          311,
+          312,
+          313,
+          314,
+          315,
+          316,
+          317,
+          319,
+          320,
+          321,
+          323,
+          324,
+          325,
+          327,
+          328,
+          329,
+          331,
+          332,
+          333,
+          335,
+          336,
+          337,
+          339,
+          340,
+          341,
+          343,
+          344,
+          345,
+          347,
+          348,
+          349
+        ]
+      }
+    },
+    "tilt2": {
+      "body": {
+        "n_train": 528,
+        "test": []
+      },
+      "cap": {
+        "n_train": 320,
+        "test": [
+          125,
+          126,
+          127,
+          131,
+          132,
+          133,
+          134,
+          135,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          165,
+          166,
+          167,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      }
+    }
+  },
+  "files": {
+    "gs145_record0.npz": {
+      "sha256": "7ba5aaccaa4b58ec3b4b7cffa8915c1e6bd255a119776341b052d41b1fb71c21",
+      "bytes": 663739,
+      "arrays": {
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "41d5bd87b7c3c5092ea71d3fc8911774458c78da90e672857823c529b4a73ad6"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "8ca776a8207f764fc79e7a191813364cd5ca8a8c72e9710f13e967d3edc3a034"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "8b93e1f50c53953efb952b4e0010d84bbd90e8764923985eaefcb90bf2840785"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "ae8b5b6e4de4fa70735503d3ff7537e7b1a96f8600a1135aae44f3f7e141d17e"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "de6955042766562570cebb2d4ec3ead698540879b2c7a75c1cac767788b6df9b"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "28beb10b144edccd1e13a95a880b8491042f4c9473a75bac0f6e3de0ff31b36e"
+        }
+      }
+    },
+    "gs162_record0.npz": {
+      "sha256": "9e9bffb5a15e40f2217220b7eda2cffa123de73f824725b35e00ea9736f9116c",
+      "bytes": 669571,
+      "arrays": {
+        "net.signal": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            2
+          ],
+          "sha256_c_order": "e7a774a6448b79df57293f935aef8ea33046d714697c46677f37bd9574da5ab5"
+        },
+        "net.fuse": {
+          "dtype": "<f4",
+          "shape": [
+            2,
+            470
+          ],
+          "sha256_c_order": "57e8541fc698aedd1be715f0d25fa97f6e688bd8424db0105b68be0393eb0d5e"
+        },
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "050b61c1347b66e412902f3829da1aed4d06a800bfb6ec7a02f710ab1e2b6a61"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "137a229c3c3e640a55ea7f823f7b82e1230cc3a6878e21796e06b43f5e96fc04"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "71e41a36744b8c89bd8dc3c5956c6d99a8ef803dc6557cef0873b5eb13e93f2b"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "d513e30e76b27a1a456ae79c2d8a2eb4091c85061e93be5a1c539d6680539d1a"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "8d58f52f658d8f8cda28087335aaac7c9fde9410fd138bd359daef60f8436c74"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "189f51aec25242123a23839f50d4bed4241ea3ac48bb3db82c84f2308b725cab"
+        }
+      }
+    },
+    "gs145_record1.npz": {
+      "sha256": "3d228d764d97ee1ace8a96e5163e95db1fa83dcf5c14555e5790c84432e2ebf2",
+      "bytes": 663785,
+      "arrays": {
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "0f56b5ad60abf523308d84874e3c1af5b846457b94a12af777a7a15c5bb9cdbb"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "7b19898d6b5aea6e6b2bfb97c0d263173cccbd5391382f8fe1e4e44422695f6e"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "4df3d198930d5e017d5b2d21c8c80cd3105269757d4ebbfef1903d87331b6c7b"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "20c12ac03e7989e9a5b376c4769f3d51e727539f36b592cb1590b0b460a8d2e9"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "943658da06e47b802de392d5287d1952826f22a2baf00932364b6f8be7fd78ae"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "d300c670a06f7dfc1e02ea4ca924832ed03a0ac6d3aae1e5c9670fceeede39fd"
+        }
+      }
+    },
+    "gs162_record1.npz": {
+      "sha256": "52084dd57071468fa1eb4e85d488b03beb8436d8e61078f3b03167f0cb192fb7",
+      "bytes": 669568,
+      "arrays": {
+        "net.signal": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            2
+          ],
+          "sha256_c_order": "b94bf1ca0029977313987d3ba2666cdaca99c1ad702a3268c98ecfadeb875f7c"
+        },
+        "net.fuse": {
+          "dtype": "<f4",
+          "shape": [
+            2,
+            470
+          ],
+          "sha256_c_order": "70758651e7592211d68a6fa59a09551d5009fa665890a30f68624e0fe1565fd6"
+        },
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "b47c6f79e5b2e4bf66bc6a4b4f0d3ae3fbe84bd11b7a3b3c13116176ac4362bb"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "45a2d09ba62b4d1b99f0a84bc52fa909ad95296fc1ad1fb0445edfaac0e7ce3c"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "1bf3485c60de2216a609e497a0ea09db92b30cfc7075b5d4bbbeb860c90d820c"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "9ee340ab8b9827031ed502a793c56dca06848803550910e2e47eab97390adb8d"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "4060ce7b0ac079e30f7906cf99a90fb67b9f3968af0919ee88b297145c23f5f8"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "0b2a6e88bb09cd8137f475a540268a4434a71750ca723f61651f2c5c36cb01c8"
+        }
+      }
+    },
+    "gs145_record2.npz": {
+      "sha256": "2033e7462f0a1047feae9098a38cf4b3eb661d424e5d52555837374efc519fcf",
+      "bytes": 663731,
+      "arrays": {
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "384ca703634578df595e73aa29519ae972a06bed000c0c7614e028794f49587d"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "fb0c257332b7aae9d3770b10a59507150430b7e19e5b6e740bee5c87ca88b377"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "610129c98c76b7ecc792270c9727f63bf84f24863acfa69c75dd429ff1d7396f"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "d470a47240dceb1bd1f27a6be17397582a185ed7db71b0206e70b86467ba4229"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "78a0019fec86ea6f1b4325717a29e25d8217baefe2f626a4bb43093cdd5febc5"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "62f9656eb1659bcd38275c88791aeac1d1b8a2e1cf973e11854b8ce6852434ea"
+        }
+      }
+    },
+    "gs162_record2.npz": {
+      "sha256": "c70e5867d6617c8981ad07333ff1cb7b3596c8e96be5780f0fd911ed04ae9588",
+      "bytes": 669547,
+      "arrays": {
+        "net.signal": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            2
+          ],
+          "sha256_c_order": "d5a215b3547519a2b84ebc3651b7ea93eb48dd45c14fe78722935c9a6cd86768"
+        },
+        "net.fuse": {
+          "dtype": "<f4",
+          "shape": [
+            2,
+            470
+          ],
+          "sha256_c_order": "c34f31c8c81220a87e46ce0f14dea6644eef2e043ff1a93d55d9ba09c53a677b"
+        },
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "7cc070df7a815ce03d1b554bc4e504b1613cd51daa1723973c7cdc7df1143abe"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "25be369d92489a12265db366251f1397b7e8c5bc9f1a4cf0f75ab9b890ad9f12"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "80054938557b6f2fbf1ac5b8f6e737825a1b6f878921c070188e6de8e3c726f2"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "db31c7b950706bbe34026f341285eecf05e728058844d96cd25703d5210cfc1e"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "579a7868e5bcdb9aeeeb98454c9d654060ed4df6a536cee8c68140a0b51158f7"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "c3b258e7962a204f9ad1e5f04865cc5aa328f9d92cc91cb7c2e03151ceb91b27"
+        }
+      }
+    },
+    "gs145_tilt2.npz": {
+      "sha256": "268afb44e18cc43d1cd66e7ed3d801d2720e0cfaf48dd6a7cc3017f7c3023066",
+      "bytes": 663550,
+      "arrays": {
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "3f8d11630828a315b92cd1c5c6001786ab25a5dfbc49c9c2eb9391c454af7dcd"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "9a7bf4211d13ebf2d42a5f0911d0414a608ced979f650087b9ed6dce9e0e1135"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "ceee811ccd8430c9a191d1e142dae4a47d642f4bd9eaec42bd334739352ea201"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "65986275ecffff743c9ecd63a350df510186dba57491f1227c21fd641214f638"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "74b044a70277b8d239a649acf7639c7e0f6eb7bdaf42dd5ea32ebc9cce20a3c6"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "dc44efd62ffb6b002da2c509c0467acf554376d299b185a68a95c549a0bae784"
+        }
+      }
+    },
+    "gs162_tilt2.npz": {
+      "sha256": "e482f7cd80cd4727c0b3b7cf81476200706953c687e0b738bf3011fa079e4f33",
+      "bytes": 669629,
+      "arrays": {
+        "net.signal": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            2
+          ],
+          "sha256_c_order": "8824a3f8dcad68696233596bbd424dcd59c2a8dc61246923955059ea0ac67ed8"
+        },
+        "net.fuse": {
+          "dtype": "<f4",
+          "shape": [
+            2,
+            470
+          ],
+          "sha256_c_order": "87cfe030fad704106ad02ba4958d60463bf2b15c31be9b128547eb7adc01d925"
+        },
+        "net.m.0.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            468
+          ],
+          "sha256_c_order": "6e970c3f29d9cda7fcdc92cc2362ee856785da6c2e58e41dff7a7f075ba10803"
+        },
+        "net.m.0.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "6d6c6981674d7e4ddce2bce52abb99cfa79744db7302efa09e4c246451c9567d"
+        },
+        "net.m.2.weight": {
+          "dtype": "<f4",
+          "shape": [
+            240,
+            240
+          ],
+          "sha256_c_order": "9787118f994d7ec8756323d64d86c38d4def0ce39e2ee7e9f5b080d7ad875fda"
+        },
+        "net.m.2.bias": {
+          "dtype": "<f4",
+          "shape": [
+            240
+          ],
+          "sha256_c_order": "950d00ad50ab3386e882f6d8a649f2b436c1b087ce2f2efb3ed66b87e1d82295"
+        },
+        "net.m.4.weight": {
+          "dtype": "<f4",
+          "shape": [
+            32,
+            240
+          ],
+          "sha256_c_order": "0514b663d98a5d35de8be4490c76cb3a50a142a2ff6f759a84603f6d6fb78c24"
+        },
+        "net.m.4.bias": {
+          "dtype": "<f4",
+          "shape": [
+            32
+          ],
+          "sha256_c_order": "41e24c8dd4f531cba0d6c555fc6a275a5ca1702fa7b4dec1456671de13804664"
+        }
+      }
+    },
+    "mesh.npz": {
+      "sha256": "d1c260f7a7eecfa1ddd99442dfae4cdaf7b9e6c582b8b361be72d5fbf3705373",
+      "bytes": 265517,
+      "arrays": {
+        "P": {
+          "dtype": "<f8",
+          "shape": [
+            3649,
+            3
+          ],
+          "sha256_c_order": "662b0790307cd0e69b98d9bbe7a1035125de6dbbbea55b0910a6ce8ec2830291"
+        },
+        "T": {
+          "dtype": "<i8",
+          "shape": [
+            7232,
+            3
+          ],
+          "sha256_c_order": "d4ffc6bae5fd28cd2728735b690158a0970bc11609e54f6c8fce6172767646e9"
+        },
+        "F": {
+          "dtype": "|b1",
+          "shape": [
+            3649
+          ],
+          "sha256_c_order": "43a4b0625512e49f26ac984296929dc9afa48ef4e6e974578dd10407cd963e4d"
+        }
+      }
+    },
+    "j156_input.npz": {
+      "sha256": "3f00893fc5f67d777cf5622d2750a361a45d2eb7c8c5a17e4b5467018fd7ca94",
+      "bytes": 69316,
+      "arrays": {
+        "x": {
+          "dtype": "<f4",
+          "shape": [
+            42,
+            448
+          ],
+          "sha256_c_order": "b9bcc523b8e02c2b8547b89a2db2ba123222587f926d5239b02fcc235ea7adca"
+        }
+      }
+    },
+    "j156_reference.npz": {
+      "sha256": "bdcab496e44609ccd53cf65441bca218c339ca3ab2b00addece5f9d22d076e0e",
+      "bytes": 313232,
+      "arrays": {
+        "displacement_milli_mm": {
+          "dtype": "<i2",
+          "shape": [
+            42,
+            3649,
+            3
+          ],
+          "sha256_c_order": "ba0e37edbdc7fc662c2a9ef64ea3df9b289b241efd37606e133bcbbd393b648e"
+        },
+        "peak_vertex": {
+          "dtype": "<i4",
+          "shape": [
+            42
+          ],
+          "sha256_c_order": "63e1470b6247625b537ac00e28f1a1f3ff6f2bc223b7f0ff140d83524eca602e"
+        },
+        "peak_inward_mm": {
+          "dtype": "<f8",
+          "shape": [
+            42
+          ],
+          "sha256_c_order": "066010c2889d4e1916ee81ce971cebad7ad527f5b271e0592db0fbd2d09b6386"
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "results/gs162_20261227/approach/outer/train.py": "0e9d51206ffa6dcff4ea2c010c3b502d65d365b20ef6cc2a4e8d37e6ad5e476a",
+    "results/gs162_20261227/approach/outer/net.py": "d6fe94a32ba29f9c3ec5773c403ceb75fdd1b072cf1dd2cd6e0d0bf4661f6af0",
+    "results/gs162_20261227/approach/outer/prep.py": "54e759ca82d746d27057981f41a3afa8569ccc1855f3f6c26f48cccf2b6c5e38",
+    "results/gs162_20261227/approach/outer/folds.json": "919de1ae03c3b46d348844ed04c7f9e802f86b8d57986736600ef8f1c8414743",
+    "results/gs145_20261226/run/folds.json": "919de1ae03c3b46d348844ed04c7f9e802f86b8d57986736600ef8f1c8414743",
+    "results/gs145_20261226/run/net.py": "eec8c7286823b9160df71281b8ff73d442b2600254693e961ca42309b3eb7535",
+    "results/gs145_20261226/run/train.py": "603fbedd368edb37ec77bcbfa5f7a3831c3aa0ee5776c467234c1c9c15ffa7cd",
+    "results/gs162_20261227/approach/outer/run.json": "557ede5ea376e0abf1ecc8a56fbbce699f2737bc9625f090b620768de194017c",
+    "results/gs145_20261226/run/run.json": "b6fb58b7a851bfbc49e430d6a9ae3272433c66c2f0f863f37a5f0a6a1ec900d0",
+    "results/gs158_20261227/motion158.py": "1e5402884c39d620375cf45bc7f1c66da06e1956dbed108e68b39aef1e30d545",
+    "results/gs160_20261227/motion160.py": "2df43154b00d89999f621635c1b86372200a2c96107d9cb25232093b49e3f211",
+    "workspace_20261224/teacher_cap_20261222/field83.py": "a2de8155825be5e90720e53b33a1e2013b1899d7c4c31a48dfdefa8b9e0aef82",
+    "results/gs170_20261227/pack170.py": "73cb89bfcd1acceb4582e0f377a2fef69795eb2bf6e64948529b6214d8bdd06b",
+    "results/gs162_20261227/approach/outer/scores/record0/whole.json": "f35a2e8b2cc1d6704783c441fa74f8ccbd6bc6135ca8f8abba78d5ccdbe7a7c4",
+    "results/gs145_20261226/run/fit/record0/whole/done.json": "4cd4caf47a0a690e7058519a84ef60427e3ce6c142ff86f8b43497c878d0e826",
+    "results/gs162_20261227/approach/outer/fit/record0/whole/done.json": "5cd3aa96b4070ee50dc3925545ee18196514d27aadd3c76545153f3aea89f2b6",
+    "results/gs162_20261227/approach/outer/scores/record1/whole.json": "51232a86105f9a2e51cc4b68621083495977ffe3de53be95129f02961bb8efd1",
+    "results/gs145_20261226/run/fit/record1/whole/done.json": "2b63b1cea04cd00ac576f0084804ba72803e4b65f4d6c1d1a3d7d7def6d4184f",
+    "results/gs162_20261227/approach/outer/fit/record1/whole/done.json": "2871e581b8b829ea7e459046dd6cd6d1c556605d60eafbd07be91364b37836e7",
+    "results/gs162_20261227/approach/outer/scores/record2/whole.json": "1bd30d5b36263617e35f46667c2557cd4ff8983bc51cd5d18d4fe2569d37ea42",
+    "results/gs145_20261226/run/fit/record2/whole/done.json": "a2791807c429e49c76880de20fd872e77e1c7b59bc86493a06ed56f04585d190",
+    "results/gs162_20261227/approach/outer/fit/record2/whole/done.json": "1dd72d9824b7185334d5a80499e2cb0d824c91519929fca93a1c77182d7abe93",
+    "results/gs162_20261227/approach/outer/scores/tilt2/whole.json": "2a13d97969d570f17b745d29a4a3f0d218ec8e772a92a87aae2983c4aa2188e8",
+    "results/gs145_20261226/run/fit/tilt2/whole/done.json": "b7f48c7fdfa00df2f7f6345618a5ed9da493e343825826ffd6a2cfc16df8feb5",
+    "results/gs162_20261227/approach/outer/fit/tilt2/whole/done.json": "0ab22498c50c1cb97728aed6ed5eff8164435b4d208bba6a01145c87002068b5",
+    "workspace_20261224/teacher_cap_20261222/baseline/mesh.npz": "d1c260f7a7eecfa1ddd99442dfae4cdaf7b9e6c582b8b361be72d5fbf3705373",
+    "results/gs144_20261226/cap.npz": "b63e82734c33a3d2591578730df74a9b2e83cf4d9aa72f61ef956da49577f490",
+    "results/gs170_20261227/play170_156.json": "dd446028c1fa36b3b053748d1441d75982d2b624e8cc3c0b734854aaf18f3b28"
+  },
+  "example": {
+    "j": 156,
+    "B": 75,
+    "fold": "tilt2",
+    "stage": 162,
+    "reference_slot": 2,
+    "frames": 42,
+    "series_index": 0,
+    "source_displacement_scale": 0.001
+  }
+}

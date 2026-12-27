@@ -1,0 +1,8 @@
+GS162 tilt2 | j156 | 42 x 3649 x 3 | float, CPU
+saved viewer step = 0.001 model mm
+maximum component difference = 0.000506056
+mean component difference = 0.000106250
+maximum inward peak difference = 0.000498013
+same peak index = 42 / 42
+slot 25 | vertex 3255 | inward 7.436162 model mm
+PASS

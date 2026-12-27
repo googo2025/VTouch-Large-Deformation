@@ -1,0 +1,103 @@
+{
+  "source": "nedo_vtouch_preview_20261211_v1/t10_preview/index.html",
+  "sha256": "586905d5df6a27b9063c9c882ddd31634cc1b44c0d092fe5bd89a68ebae1e1a7",
+  "cap_samples": [
+    {
+      "j": 125,
+      "mm": 0,
+      "u": 0,
+      "v": 2,
+      "n": 21
+    },
+    {
+      "j": 143,
+      "mm": 11,
+      "u": 2,
+      "v": 2,
+      "n": 39
+    },
+    {
+      "j": 156,
+      "mm": 12,
+      "u": -2,
+      "v": 2,
+      "n": 42
+    },
+    {
+      "j": 158,
+      "mm": 10,
+      "u": -2,
+      "v": 2,
+      "n": 55
+    }
+  ],
+  "cap_population": 67,
+  "cap_frame_count": 2457,
+  "gs141_frames": {
+    "body": 110,
+    "glove": 1087
+  },
+  "gs141_original_indices_inclusive": {
+    "body": [
+      23,
+      42
+    ],
+    "press": [
+      623,
+      642
+    ],
+    "opposed": [
+      805,
+      824
+    ],
+    "wrap": [
+      953,
+      972
+    ],
+    "release": [
+      978,
+      997
+    ]
+  },
+  "teacher_trials": [
+    "T10 adjust_rimflex",
+    "T16 bridge",
+    "T28 bridge"
+  ],
+  "teacher_sample": [
+    9,
+    14,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    48,
+    52,
+    59
+  ],
+  "comparison": "record split, action 337, A180 B60",
+  "table_count": 200,
+  "table_rows_including_headers": 1744,
+  "section_counts": {
+    "cuts153": 30,
+    "cuts154": 30,
+    "cuts155": 30,
+    "cuts156": 30,
+    "cuts158": 30,
+    "cuts159": 30,
+    "cuts160": 30,
+    "cuts161": 30
+  },
+  "scope": "Published demonstration clips and historical table values. Precomputed renderings, no model or raw video. Quantitative conclusions use the separately unified protocol."
+}

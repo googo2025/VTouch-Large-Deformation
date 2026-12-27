@@ -1,0 +1,27 @@
+# Cylinder displacement by the magnitude of the local teacher
+
+This analysis replays the frozen shared GS162 model, initialization 144003, on the 11 A0° cylinder videos with local 3D labels. Each split evaluates the same 1,625 dynamic frames and 816,083 vertex–frame pairs. The 11 videos were held out across three recording folds, three station folds and the one azimuth fold containing A0°. The other azimuth folds have no local cylinder labels for scoring. Removing A0° from the training set simultaneously removes direct local cylinder 3D and lower-edge supervision. These are development comparisons on a shared installation.
+
+### Evaluation
+
+The reference mesh contains 3,649 vertices and 7,232 faces in a common rest frame. Each rest normal n is the normalized sum of the adjacent face cross products, with outward orientation. Let t and u be teacher and predicted 3D displacements for the same frame and material vertex. Positive displacement points inward. The signed components are d = −t·n and d̂ = −u·n. The model radius is R = 17.51. A vertex–frame pair enters the denominator only if both the frame's dynamic flag and the local teacher mask are true. Fixed vertices are excluded. Dynamic indicates that the rest constraint was unlocked. It does not certify contact.
+
+The three bands use d/R alone, in intervals below 0.2, from 0.2 inclusive to 0.5 exclusive, and 0.5 or greater. Outward motion belongs to the first group. These descriptive thresholds were chosen for the reanalysis. All distances are conditional model millimetres. Local teacher estimates are subject to registration, camera timing, and model error. They cannot establish absolute 3D accuracy over the entire skin.
+
+| Teacher inward displacement | Pairs | Frames | 3D error by recording / station / azimuth | Normal absolute error by recording / station / azimuth |
+|---|---:|---:|---:|---:|
+| All | 816,083 | 1,625 | 0.314 / 0.365 / 0.786 | 0.191 / 0.217 / 0.531 |
+| Below 0.2R | 733,327 | 1,625 | 0.288 / 0.328 / 0.683 | 0.171 / 0.189 / 0.462 |
+| 0.2R to below 0.5R | 80,318 | 1,044 | 0.540 / 0.683 / 1.682 | 0.368 / 0.460 / 1.145 |
+| At least 0.5R | 2,438 | 384 | 0.673 / 0.810 / 2.199 | 0.519 / 0.640 / 1.178 |
+
+All bands include 11 videos and may share frames. The primary estimates weight each eligible pair equally. 3D error is mean ‖u − t‖₂. Normal absolute error is mean |d̂ − d|. Positive normal bias means greater inward displacement in the model. Each video contributes one peak comparison, computed on the same teacher-supported set of vertex–frame pairs. The primary peak metric is |max d̂ − max d|. It allows the two maxima to occur at different locations and times. The second metric is |d̂ − d| at the teacher maximum, with the first occurrence used in case of ties. For recording holdout the means of the two metrics were 0.466 and 0.704. A peak on the entire predicted mesh would cover a different set of material points.
+
+### Tables and reproducibility
+
+- [Pair-weighted errors](strata_summary.csv) and [video-specific errors](strata_by_video.csv) include count, mean, sum and the 90th percentile. The latter also contains the recording number j and external fold identity.
+- [Peak summary](peak_summary.csv), [video peaks](peaks_by_video.csv) and [frame peaks](peaks_by_frame.csv) include vertex indices and sensor frame numbers. For the frame analysis each peak is restricted to the labels in that frame.
+- [Intervals](recording_intervals.csv) use percentile limits from 15,000 bootstrap samples of 11 whole videos drawn with replacement. For pair-weighted statistics we divide the resampled sum by the resampled count. The same video draw is used in paired protocol differences. The intervals condition on fixed predictions, the particular installation and teacher construction. They exclude retraining uncertainty. Rows ending in minus_record subtract the recording-holdout error, and n_positive counts videos with positive differences.
+- [Alignment](alignment.csv) checks per-recording results against the original stored scores. Each contributing checkpoint was loaded from its own training fold, with matching 32-epoch parent and 16-epoch continuation. The network used only internal image features. The full within-recording sequence was processed for onset memory before selecting frames with teacher labels. Model outputs were mapped back to the material frame by the decoder. The fixed mask and original orientation safeguard were applied before measurement. The maximum difference in mean 3D error across the 33 recording and split combinations was below 9 × 10⁻⁸. [Verification](verification.json) lists source hashes and CPU replay resource usage.
+- To verify the tables without inference run `python -B verify_strata.py` with NumPy and pandas. It recomputes the intervals and checks partition counts, paired identities, and scores.
+- For a full CPU replay run `python -B cylinder_strata.py D:/VTouch/results`, then `python -B verify_strata.py`. This requires the frozen GS source and weight hierarchy, the original internal feature and teacher arrays, CPU-capable PyTorch, OpenCV, psutil, NumPy and pandas. Several archived modules resolve dependencies via their original absolute project paths. The directory argument alone cannot relocate those modules. The scripts write only to the directory containing them. No training, external video decoding, or access to reserved trials is required.

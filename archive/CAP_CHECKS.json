@@ -1,0 +1,65 @@
+{
+ "dataset": "VTouch_20261222_cap",
+ "plans": 13,
+ "trials": 53,
+ "planned_actions": 425,
+ "admitted_actions": 387,
+ "scored_actions": 240,
+ "admission": {
+  "included": 387,
+  "review_no_clear_chord": 29,
+  "no_GS112_static_reference": 2,
+  "review_validation_station_conflict": 7
+ },
+ "admitted_roles": {
+  "air": 21,
+  "review": 126,
+  "development": 105,
+  "holdout": 135
+ },
+ "frame_totals": {
+  "oak": 36416,
+  "sensor": 72925,
+  "side": 235082
+ },
+ "precomputed_alignment_slots": 14303,
+ "alignment_checks": {
+  "sensor_dt_checked": 14303,
+  "side_missing": 990,
+  "side_dt_checked": 13313
+ },
+ "max_dt_recalculation_difference_ms": {
+  "sensor": 1.9042968801841198e-06,
+  "side": 9.521484400920599e-07
+ },
+ "native_sources": 706,
+ "byte_identical": 371,
+ "native_source_bytes": 110519745,
+ "omitted_fields": {
+  "port": 552,
+  "baud": 79,
+  "device_id": 237,
+  "device_name": 237,
+  "source_path": 1974,
+  "uid": 158,
+  "preview": 473,
+  "preview_start_source": 13,
+  "native_executor_source": 13,
+  "parent_dir": 53,
+  "device": 318,
+  "original_EEPROM": 106
+ },
+ "reference_file_sha256": {
+  "GS144/folds.json": "919de1ae03c3b46d348844ed04c7f9e802f86b8d57986736600ef8f1c8414743",
+  "GS162/approach/outer/folds.json": "919de1ae03c3b46d348844ed04c7f9e802f86b8d57986736600ef8f1c8414743",
+  "GS162/actions.csv": "6658fbaf559eb277a7647270a78b683dff1dd49e203eddaa74dc6458d6f43aca",
+  "GS141/learn/plan.json": "41f70b80bf3974cb10a10b0d85ab798d8d4c3325572a52e687dbbf9ae85d3695",
+  "GS141/learn/inputs.json": "296552827e9b102418628761aa1d910dad053dd0ef1369f727023b10a8d84ebe",
+  "GS126/arc/clock210.csv": "8906b4edc365f2fdea3892fda382d1870ae0dd5994ff97d547d98952ac049961",
+  "GS114/fixture/README.md": "e743a1df729448929c7436dd529beb34968192fe506769eb36f8214477eb4916",
+  "teachers/quality.csv": "a2157ccb6d8dd297975204781e134474fc93cd23fb3d33715d2b88c8a05d7cad",
+  "teachers/verification.json": "9dc743652414f69b3ab22ed08d991d57e2675cdac04a75e5efb7a94c00b2016d",
+  "GS83/protocol.json": "e7795539e32947f24688a61f5b67dd094cf0fae5d7a6b41425777b9a1328f657",
+  "GS83/dense/data.json": "2f5730c4cacd9be615d20272e8089546161bb04ff34501514de36ebf574c92cb"
+ }
+}

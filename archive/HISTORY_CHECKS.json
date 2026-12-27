@@ -1,0 +1,117 @@
+{
+  "archives": [
+    {
+      "zip": "history.zip",
+      "sha256": "7c099010ac04f6d3a55f4dfce3a926b2cb075ee73b7a3de2c23b64b2cc7e911f",
+      "size_bytes": 10510061,
+      "stored_files": {
+        ".py": 3554,
+        ".md": 408
+      },
+      "source_count": 3962,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_01.zip",
+      "sha256": "847f47602ea2dcdd6d6f3553e548d345516cfa82abad35cab7cfb7e54acfb0cd",
+      "size_bytes": 74291507,
+      "stored_files": {
+        ".json": 197,
+        ".csv": 541
+      },
+      "source_count": 761,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_02.zip",
+      "sha256": "c6b867cfba6a30587ece47e8ed123bf6efdb3ff05333864318c6277d5de1ff6b",
+      "size_bytes": 85936698,
+      "stored_files": {
+        ".csv": 277,
+        ".json": 22
+      },
+      "source_count": 306,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_03.zip",
+      "sha256": "952f173da8cf1d69031d68003094d73b07bf17550bc305d2bde015084182b5b4",
+      "size_bytes": 98457913,
+      "stored_files": {
+        ".csv": 223,
+        ".json": 4
+      },
+      "source_count": 283,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_04.zip",
+      "sha256": "d60f547b5309065a094bce919c9ce3e95a7c32712a2ed15e8536b825c7bc010c",
+      "size_bytes": 77909268,
+      "stored_files": {
+        ".csv": 71,
+        ".json": 3
+      },
+      "source_count": 76,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_05.zip",
+      "sha256": "9bca682ab845d58f02824c213fadf3cb630fbcdb977ff3ce41705a5c783b17f8",
+      "size_bytes": 93261494,
+      "stored_files": {
+        ".csv": 90,
+        ".json": 5
+      },
+      "source_count": 96,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_06.zip",
+      "sha256": "c3c672c924bc72aa4512ed801794d71efa877a1da4aa609184bdfa87783ce93b",
+      "size_bytes": 63867220,
+      "stored_files": {
+        ".csv": 415,
+        ".json": 47
+      },
+      "source_count": 497,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_07.zip",
+      "sha256": "0edbfb32e423635843b8219f90b5ea7fe761b58d68353288e859021f0dae584a",
+      "size_bytes": 78864863,
+      "stored_files": {
+        ".csv": 760,
+        ".json": 29
+      },
+      "source_count": 949,
+      "flags": []
+    },
+    {
+      "zip": "history_tables_08.zip",
+      "sha256": "c0a673f1eb2588cf27b33f1d9f23f8549ba5f434470aedf86e4650304589efc1",
+      "size_bytes": 11348315,
+      "stored_files": {
+        ".json": 122,
+        ".csv": 583
+      },
+      "source_count": 716,
+      "flags": []
+    }
+  ],
+  "adjacent_missing_groups": [
+    67,
+    72
+  ],
+  "counts": {
+    ".py": 3554,
+    ".md": 408,
+    ".json": 568,
+    ".csv": 3116
+  },
+  "total_source_files": 7646,
+  "duplicates": 295,
+  "index_sha256": "395b2e7bd745ce7a1f3b2bcff7c3b70f4953efd0cab065d879a1a872d6a289a9",
+  "verification": "All archived members read from ZIP, CRC and indexed SHA-256 checked. Automated scans cover selected credential and personal path patterns. No model execution."
+}
