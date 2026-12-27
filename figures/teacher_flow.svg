@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="823" viewBox="0 0 1280 823"><rect width="100%" height="100%" fill="white"/>
+<rect x="6" y="7" width="400" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="206.0" y="45.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">外部双目</text>
+<text x="206.0" y="87.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">原生左右图与采集时钟</text>
+<text x="206.0" y="124.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">标定参数与极线对应</text>
+<rect x="440" y="7" width="400" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="640.0" y="45.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">侧视相机</text>
+<text x="640.0" y="87.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">可见边缘、漆点与夹座</text>
+<text x="640.0" y="124.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">补充双目难见的下侧</text>
+<rect x="874" y="7" width="400" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="1074.0" y="45.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">工装与空载模板</text>
+<text x="1074.0" y="87.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">固定端、圆柱段与半球段</text>
+<text x="1074.0" y="124.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">同一拓扑与材料编号</text>
+<polyline points="206,142 206,183" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="206,183 197.1143171081788,168.5070831249884 214.8856828918212,168.5070831249884"/>
+<polyline points="640,142 640,183" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,183 631.1143171081787,168.5070831249884 648.8856828918211,168.5070831249884"/>
+<polyline points="1074,142 1074,183" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1074,183 1065.1143171081787,168.5070831249884 1082.8856828918213,168.5070831249884"/>
+<rect x="6" y="186" width="1268" height="63" fill="#122f43" stroke="#122f43" stroke-width="2"/>
+<text x="640" y="225.86" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="white" font-weight="700" text-anchor="middle">按时间戳配对内镜与外部观测，核对动作事件，标记缺帧、遮挡与不可靠对应</text>
+<polyline points="206,249 206,288" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="206,288 197.1143171081788,273.5070831249884 214.8856828918212,273.5070831249884"/>
+<polyline points="640,249 640,288" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,288 631.1143171081787,273.5070831249884 648.8856828918211,273.5070831249884"/>
+<polyline points="1074,249 1074,288" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1074,288 1065.1143171081787,273.5070831249884 1082.8856828918213,273.5070831249884"/>
+<rect x="6" y="291" width="400" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="206.0" y="329.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">双目材料点</text>
+<text x="206.0" y="371.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">三角化可配对的同名点</text>
+<text x="206.0" y="408.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">空载时绑定三角面</text>
+<rect x="440" y="291" width="400" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="640.0" y="329.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">单视角观测</text>
+<text x="640.0" y="371.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">漆点用投影位移</text>
+<text x="640.0" y="408.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">轮廓逐帧更新可见边界</text>
+<rect x="874" y="291" width="400" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="1074.0" y="329.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">夹座运动与参考帧</text>
+<text x="1074.0" y="371.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">按批次校正夹座运动</text>
+<text x="1074.0" y="408.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">压前合格帧确定相对零位</text>
+<polyline points="206,426 206,465" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="206,465 197.1143171081788,450.5070831249884 214.8856828918212,450.5070831249884"/>
+<polyline points="640,426 640,465" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,465 631.1143171081787,450.5070831249884 648.8856828918211,450.5070831249884"/>
+<polyline points="1074,426 1074,465" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1074,465 1065.1143171081787,450.5070831249884 1082.8856828918213,450.5070831249884"/>
+<rect x="6" y="468" width="1268" height="63" fill="#026e68" stroke="#026e68" stroke-width="2"/>
+<text x="640" y="507.86" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="29" fill="white" font-weight="700" text-anchor="middle">在统一材料坐标中保留各观测的维度、时间索引与有效掩码</text>
+<polyline points="206,531 206,571" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="206,571 197.1143171081788,556.5070831249884 214.8856828918212,556.5070831249884"/>
+<polyline points="640,531 640,571" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,571 631.1143171081787,556.5070831249884 648.8856828918211,556.5070831249884"/>
+<polyline points="1074,531 1074,571" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1074,571 1065.1143171081787,556.5070831249884 1082.8856828918213,556.5070831249884"/>
+<rect x="6" y="574" width="400" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="206.0" y="612.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">圆柱局部教师</text>
+<text x="206.0" y="654.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">几何、灰度与力学先验</text>
+<text x="206.0" y="691.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">仅监督可见区顶点位移</text>
+<rect x="440" y="574" width="400" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="640.0" y="612.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">半球按压组监督</text>
+<text x="640.0" y="654.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">三维点、弦长与二维边缘</text>
+<text x="640.0" y="691.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">另拟合弯曲场作软约束</text>
+<rect x="874" y="574" width="400" height="135" fill="#fff1df" stroke="#a74618" stroke-width="2"/>
+<text x="1074.0" y="612.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#a74618" font-weight="700" text-anchor="middle">留出核验</text>
+<text x="1074.0" y="654.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">留出待检点的三维位移</text>
+<text x="1074.0" y="691.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">按同帧同点核对三方误差</text>
+<polyline points="206,709 206,748" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="206,748 197.1143171081788,733.5070831249884 214.8856828918212,733.5070831249884"/>
+<polyline points="640,709 640,748" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,748 631.1143171081787,733.5070831249884 648.8856828918211,733.5070831249884"/>
+<polyline points="1074,709 1074,748" fill="none" stroke="#a74618" stroke-width="3"/>
+<polygon fill="#a74618" points="1074,748 1065.1143171081787,733.5070831249884 1082.8856828918213,733.5070831249884"/>
+<rect x="6" y="751" width="834" height="63" fill="#122f43" stroke="#122f43" stroke-width="2"/>
+<text x="423" y="790.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="middle">按可用项参与训练，缺失处不填零位移</text>
+<rect x="874" y="751" width="400" height="63" fill="#a74618" stroke="#a74618" stroke-width="2"/>
+<text x="1074" y="791.52" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="28" fill="white" font-weight="700" text-anchor="middle">评价时单独计分</text>
+</svg>
