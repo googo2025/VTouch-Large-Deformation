@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360"><rect width="100%" height="100%" fill="white"/>
+<rect x="6" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="198.0" y="44.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">训练折</text>
+<text x="198.0" y="86.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">内镜特征及模板</text>
+<text x="198.0" y="123.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">可用标签与工装先验</text>
+<rect x="448" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="640.0" y="44.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">联合训练</text>
+<text x="640.0" y="86.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">初训 32 轮，续训 16 轮</text>
+<text x="640.0" y="123.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">预测网格与有效观测比较</text>
+<rect x="890" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="1082.0" y="44.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#1d5279" font-weight="700" text-anchor="middle">冻结本折模型</text>
+<text x="1082.0" y="86.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">固定编码器与解码参数</text>
+<text x="1082.0" y="123.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">测试时仅前向计算</text>
+<polyline points="390,74 445,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="445,74 430.5070831249884,82.8856828918212 430.5070831249884,65.1143171081788"/>
+<polyline points="832,74 887,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="887,74 872.5070831249884,82.8856828918212 872.5070831249884,65.1143171081788"/>
+<rect x="6" y="213" width="384" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="198.0" y="251.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">留出动作</text>
+<text x="198.0" y="293.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">压前参考与内镜序列</text>
+<text x="198.0" y="330.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">不输入角度或行程</text>
+<rect x="448" y="213" width="384" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="640.0" y="251.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#026e68" font-weight="700" text-anchor="middle">折外预测</text>
+<text x="640.0" y="293.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">由本折冻结模型推理</text>
+<text x="640.0" y="330.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">逐帧输出全部顶点</text>
+<rect x="890" y="213" width="384" height="135" fill="#fff1df" stroke="#a74618" stroke-width="2"/>
+<text x="1082.0" y="251.2" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="30" fill="#a74618" font-weight="700" text-anchor="middle">评分</text>
+<text x="1082.0" y="293.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">按时间与材料编号配对</text>
+<text x="1082.0" y="330.84" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" fill="#122f43" font-weight="400" text-anchor="middle">核对留出教师与实拍</text>
+<polyline points="390,281 445,281" fill="none" stroke="#026e68" stroke-width="3"/>
+<polygon fill="#026e68" points="445,281 430.5070831249884,289.8856828918212 430.5070831249884,272.1143171081788"/>
+<polyline points="832,281 887,281" fill="none" stroke="#a74618" stroke-width="3"/>
+<polygon fill="#a74618" points="887,281 872.5070831249884,289.8856828918212 872.5070831249884,272.1143171081788"/>
+<polyline points="1082,141 1082,176 640,176 640,209" fill="none" stroke="#1d5279" stroke-width="3"/>
+<polygon fill="#1d5279" points="640,209 631.1143171081787,194.5070831249884 648.8856828918211,194.5070831249884"/>
+</svg>

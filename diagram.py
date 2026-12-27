@@ -121,4 +121,21 @@ def graph():
  label(895,80,f'平均值  {v.mean():.3f}',26,rust,True,'l')
  label(1080,423,'按绝对差从小到大排列',25,line)
  save('peak_trace')
-teacher();network();graph()
+def audit():
+ init(360)
+ # Split by protocol before any training, and keep test inputs separate from the scoring branch.
+ for x,co,bg,t1,t2,t3 in [
+ (6,blue,pale,'训练折','内镜特征及模板','可用标签与工装先验'),
+ (448,blue,pale,'联合训练','初训 32 轮，续训 16 轮','预测网格与有效观测比较'),
+ (890,blue,pale,'冻结本折模型','固定编码器与解码参数','测试时仅前向计算')]:
+  node(x,6,384,t1,t2,t3,co,bg)
+ right(390,74,448);right(832,74,890)
+ for x,co,bg,t1,t2,t3 in [
+ (6,teal,green,'留出动作','压前参考与内镜序列','不输入角度或行程'),
+ (448,teal,green,'折外预测','由本折冻结模型推理','逐帧输出全部顶点'),
+ (890,rust,cream,'评分','按时间与材料编号配对','核对留出教师与实拍')]:
+  node(x,213,384,t1,t2,t3,co,bg)
+ right(390,281,448,teal);right(832,281,890,rust)
+ path([(1082,141),(1082,176),(640,176),(640,209)],blue,3,True)
+ save('fold_flow')
+teacher();network();graph();audit()
