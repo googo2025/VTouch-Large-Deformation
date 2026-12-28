@@ -53,9 +53,9 @@ P_m=\sum_{i\in F_m}\lambda_{mi}P_i,\quad u_m=\sum_{i\in F_m}\lambda_{mi}u_i,\qua
 
 **图2．** 试验台与试件的CAD模型。（a）双轴工装、夹座和竖直触头。（b）A0°、B60°时的侧向正投影，虚线为试件轴。图中触头与表面的距离仅用于显示加载方向。
 
-触觉指由带纹理的空心硅胶内芯和黑色遮光硅胶套组成。内芯名义壁厚3毫米。外套用两片外模与芯模成形，直段与圆顶名义厚1.8毫米，扩口厚2.8毫米。内芯和外套硬度分别记为40度和0度，标尺未记录。装配时将扩口拉伸后手工粘至座体，后段与内芯留隙。
+硅胶内芯的硬度为Shore A 40，外套为Shore A 0。空心内芯带纹理，名义壁厚3毫米。黑色遮光外套用两片外模和芯模成形，直段与圆顶名义厚1.8毫米，扩口厚2.8毫米。装配时将扩口手工拉伸并粘至座体，后段与内芯留隙。
 
-内镜沿空腔观察内芯纹路，侧视记录下缘和外套漆斑。两台USB相机均为1280×720，内镜和侧视的设备标识分别为0BDA:D561和32E4:9422。上方OAK-D-S2-FF以5帧/秒记录双目灰度图，每眼640×400。外部相机只用于监督和核验。
+内镜采用直径3.5毫米的N735模组，搭载OV9734芯片和标称140°“无畸变”镜头。[^7]实装视场与残余畸变未独立测定。内镜观察内芯纹路，侧视记录下缘和外套漆斑。两路分辨率均为1280×720，USB标识依次为0BDA:D561和32E4:9422。上方的双目相机每秒记录5对灰度图（OAK-D-S2-FF，每眼640×400）。外部相机只用于监督和核验。
 
 令Z轴由夹座指向圆头，负Y为材料零度。以T10空载第9帧双目轮廓拟合半径R=17.510和球心轴位z₀=64.443。长度以模型毫米计。圆柱段半径和半球段截面分别为
 
@@ -147,7 +147,7 @@ e_{cmt}=\pi_{ct}(P_m+\bar A_m a_t)-\pi_{c0}(P_m)-(v_{cmt}-v_{cm0}),\quad \bar A_
 
 先用空载网格估计触头最小间隙。小于0.15时开放形变。若间隙小于2.5且侧视参考漆点运动中位数超过1 px，也纳入活动集。可用点不足两个时将漆点运动量设为无穷大，此时只用2.5的间隙门限。五条录像的起压判据先扣除支座平移。其余时刻位移锁为零。初解仅使用几何观测。随后构造交界、光度、光流与膜约束，联立活动时刻。
 
-灰度约束利用表面纹理提供漆点之间的图像信息。借鉴高斯泼溅的前向合成，[^7] 将高斯中心固定到采样顶点，沿切面和法线的标准差分别取1.09和0.24模型毫米。由空载双目可见灰度确定颜色C。按深度由近及远合成，令d²为像素相对投影中心的马氏距离平方。
+灰度约束利用表面纹理提供漆点之间的图像信息。借鉴高斯泼溅的前向合成，[^8] 将高斯中心固定到采样顶点，沿切面和法线的标准差分别取1.09和0.24模型毫米。由空载双目可见灰度确定颜色C。按深度由近及远合成，令d²为像素相对投影中心的马氏距离平方。
 
 ```math
 \hat I=105+\sum_k\alpha_k(C_k-105)\prod_{j<k}(1-\alpha_j),\qquad \alpha_k=0.95\,\exp(-d_k^2/2).\tag{10}
@@ -258,7 +258,7 @@ J_{\ell}=\frac{\nu^{\mathsf{T}}D\pi\,R}{\nu^{\mathsf{T}}d},\qquad \Delta\ell\sim
 
 指体绕轴旋转后，内镜上同一类运动会出现在不同方位。为使同一网络能利用不同周向的记录，将纹理运动分解为随半径变化的均值和沿圆周变化的低阶谐波。空载图像和当前图像取相同的灰度裁剪，按零起始索引取第376至887列、第64至575行，面积重采样为256×256，灰度乘1.55并饱和截断。
 
-用稠密逆搜索光流（DIS）[^8] 估计空载到当前及逆向的像素位移。以图像中心为原点，半径依次为15、23、30、37、43、49、54、62、70、79、87、96、106和117 px。每环采样24个方向。记前向流为f，按往返不闭合量折减权重w。
+用稠密逆搜索光流（DIS）[^9] 估计空载到当前及逆向的像素位移。以图像中心为原点，半径依次为15、23、30、37、43、49、54、62、70、79、87、96、106和117 px。每环采样24个方向。记前向流为f，按往返不闭合量折减权重w。
 
 ```math
 p_{rj}=(128,128)+r\,e_j,\qquad e_j=(\cos\theta_j,\sin\theta_j),\quad \theta_j=2\pi j/24.\tag{21}
@@ -603,6 +603,8 @@ E(a,b)=\frac{1}{|\Omega|}\sum_{j\in\Omega}\|a_j-b_j\|_2,\qquad (a,b)\in\{(t,y),(
 
 [^6]: Ruohan Zhang et al. [PneuGelSight: Soft Robotic Vision-Based Proprioception and Tactile Sensing](https://doi.org/10.1177/02783649251378153). The International Journal of Robotics Research, doi 10.1177/02783649251378153.
 
-[^7]: Bernhard Kerbl et al. [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/). ACM Transactions on Graphics 42, no. 4 (2023), sec. 6.
+[^7]: OMNIVISION. [OV9734 图像传感器](https://www.ovt.com/products/ov9734/)。N735 模组和镜头规格按实物选型记录。[模组商品页](https://item.taobao.com/item.htm?id=779858504387)，商品编号 779858504387。
 
-[^8]: Till Kroeger et al. [Fast Optical Flow using Dense Inverse Search](https://arxiv.org/abs/1603.03590). arXiv:1603.03590 (2016), sec. 3.
+[^8]: Bernhard Kerbl et al. [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/). ACM Transactions on Graphics 42, no. 4 (2023), sec. 6.
+
+[^9]: Till Kroeger et al. [Fast Optical Flow using Dense Inverse Search](https://arxiv.org/abs/1603.03590). arXiv:1603.03590 (2016), sec. 3.

@@ -53,9 +53,9 @@ The loading platform comprises a three-axis positioning system, a two-axis fixtu
 
 **Fig. 2.**  CAD model of the test rig and specimen. (a) Two-axis fixture, clamp and vertical indenter. (b) Orthographic side view at A = 0° and B = 60°. The dashed line marks the specimen axis. The gap between the indenter and the surface is shown only to illustrate the loading direction.
 
-The finger consists of a textured hollow silicone core and a black, opaque silicone sleeve. The nominal wall thickness of the core is 3 mm. The sleeve is formed between a split two-piece outer mold and a mandrel. Its nominal thickness is 1.8 mm along the cylinder and dome and 2.8 mm at the flared opening. The reported hardness values for the core and sleeve were 40 and 0, respectively. The scale was not recorded. During assembly the flared end is manually stretched and bonded to the housing, leaving a gap between the rear sleeve and the core.
+The finger uses two silicone formulations. The textured hollow core has a nominal hardness of Shore A 40 and a nominal wall thickness of 3 mm. The opaque black sleeve has a nominal hardness of Shore A 0. It is formed using a two-part outer mold and a mandrel. Its nominal thickness is 1.8 mm along the cylindrical wall and dome, increasing to 2.8 mm at the flared opening. The opening is stretched by hand and bonded to the housing, leaving a gap between the sleeve and the core near the base.
 
-An endoscope views the textured core along the cavity. A side camera observes the lower contour and the painted material points. Both USB cameras record at 1280 × 720. Their USB identifiers are 0BDA:D561 and 32E4:9422, respectively. An overhead OAK-D-S2-FF records monochrome stereo pairs at 5 Hz and 640 × 400 pixels per eye. External views are used only for supervision and evaluation.
+The internal camera is a 3.5 mm diameter N735 module with an OV9734 image sensor. We selected the lens marketed as the 140° “distortion-free” option.[^7] The installed field of view and residual distortion were not independently measured. The endoscope observes the texture of the core. A side camera records the lower contour and paint markers on the sleeve. Both cameras record at 1280 × 720, with USB identifiers 0BDA:D561 and 32E4:9422, respectively. The overhead OAK-D-S2-FF captures five monochrome stereo pairs per second at 640 × 400 pixels per eye. The external views are used only for supervision and evaluation.
 
 The Z axis points from the clamp toward the rounded tip, and the negative Y direction defines the zero azimuth in material coordinates. We fitted the radius R = 17.510 and the axial coordinate of the sphere center z₀ = 64.443 to the stereo silhouettes in unloaded frame 9 of recording T10. Lengths are expressed in model millimeters. The radius of the cylindrical section and the cross-sectional profile of the hemispherical cap are given by
 
@@ -147,7 +147,7 @@ The final term accounts for sliding of the intersection along the edge. Omitting
 
 We first estimate the minimum indenter clearance from the unloaded mesh. A frame becomes active and can deform if the clearance is below 0.15. We also include frames with a clearance below 2.5 and a median motion above 1 px among the side-view reference markers. If fewer than two markers are available, we set marker motion to infinity, leaving only the clearance threshold of 2.5. For five recordings, we subtract mount translation before applying the onset criterion. We fix displacement at zero at all other times. The initial solution uses only geometric observations. We then construct constraints on the indenter–sleeve boundary, image intensity, optical flow and membrane deformation, and solve jointly over all active time points.
 
-The intensity term uses surface texture to capture image information between paint markers. We adopt the front-to-back compositing rule of Gaussian splatting.[^7] Each Gaussian is centered on a sampled vertex, with standard deviations of 1.09 model mm in the tangent plane and 0.24 model mm along the normal. The visible intensities in the unloaded stereo images determine its color C. We composite in order of increasing depth, with d² denoting the squared Mahalanobis distance of a pixel from the projected center.
+The intensity term uses surface texture to capture image information between paint markers. We adopt the front-to-back compositing rule of Gaussian splatting.[^8] Each Gaussian is centered on a sampled vertex, with standard deviations of 1.09 model mm in the tangent plane and 0.24 model mm along the normal. The visible intensities in the unloaded stereo images determine its color C. We composite in order of increasing depth, with d² denoting the squared Mahalanobis distance of a pixel from the projected center.
 
 ```math
 \hat I=105+\sum_k\alpha_k(C_k-105)\prod_{j<k}(1-\alpha_j),\qquad \alpha_k=0.95\,\exp(-d_k^2/2).\tag{10}
@@ -258,7 +258,7 @@ The leave-one-marker-out experiment fixes the spatial basis and regularizer acro
 
 When the finger rotates about its axis, the same type of motion appears at a different azimuth in the endoscopic image. To train a single network on recordings at different azimuths, we decompose texture motion into a radial profile of ring means and low-order angular harmonics. We apply the same grayscale crop to the unloaded and current images, retaining columns 376–887 and rows 64–575 inclusive, with zero-based indexing. We resample each crop to 256 × 256 pixels by area averaging, multiply the intensities by 1.55, and clip them at saturation.
 
-We use dense inverse search (DIS) optical flow[^8] to estimate pixel displacements from the unloaded image to the current image and in the reverse direction. We sample 24 directions on each of 14 rings centered on the image, with radii of 15, 23, 30, 37, 43, 49, 54, 62, 70, 79, 87, 96, 106, and 117 px. Let f denote the forward flow. The weight w decreases with the forward–backward consistency error.
+We use dense inverse search (DIS) optical flow[^9] to estimate pixel displacements from the unloaded image to the current image and in the reverse direction. We sample 24 directions on each of 14 rings centered on the image, with radii of 15, 23, 30, 37, 43, 49, 54, 62, 70, 79, 87, 96, 106, and 117 px. Let f denote the forward flow. The weight w decreases with the forward–backward consistency error.
 
 ```math
 p_{rj}=(128,128)+r\,e_j,\qquad e_j=(\cos\theta_j,\sin\theta_j),\quad \theta_j=2\pi j/24.\tag{21}
@@ -603,6 +603,8 @@ The main results correspond to the archived GS162 version. The architectural and
 
 [^6]: Ruohan Zhang et al. [PneuGelSight: Soft Robotic Vision-Based Proprioception and Tactile Sensing](https://doi.org/10.1177/02783649251378153). The International Journal of Robotics Research, doi 10.1177/02783649251378153.
 
-[^7]: Bernhard Kerbl et al. [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/). ACM Transactions on Graphics 42, no. 4 (2023), sec. 6.
+[^7]: OMNIVISION. [OV9734 image sensor](https://www.ovt.com/products/ov9734/). Module and lens details follow the selected hardware configuration. [N735 module listing](https://item.taobao.com/item.htm?id=779858504387), item 779858504387.
 
-[^8]: Till Kroeger et al. [Fast Optical Flow using Dense Inverse Search](https://arxiv.org/abs/1603.03590). arXiv:1603.03590 (2016), sec. 3.
+[^8]: Bernhard Kerbl et al. [3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/). ACM Transactions on Graphics 42, no. 4 (2023), sec. 6.
+
+[^9]: Till Kroeger et al. [Fast Optical Flow using Dense Inverse Search](https://arxiv.org/abs/1603.03590). arXiv:1603.03590 (2016), sec. 3.

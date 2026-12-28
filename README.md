@@ -16,13 +16,27 @@ In **11 cylinder recordings** with local 3D labels, the external vision teacher 
 
 Nominal actuator travel ranged from 0 to 25 mm across 528 cylinder recordings. The 11 labeled runs all used 15 mm. Inward motion includes bending and local indentation. Motion of at least half the radius occurred in 384 of 1,625 dynamic frames and accounted for 2,438 of 816,083 valid vertex–frame pairs. [Peaks by recording](evidence/strata/peaks_by_video.csv) · [Errors by displacement band](evidence/strata/strata_summary.csv)
 
-## Strong generalization test · White-glove video
+## Strong generalization test · Seven white-glove motions
 
-![A gloved finger presses and releases three times. Internal input, predicted mesh and side view are synchronized.](figures/white-glove.gif)
+[![Predicted mesh projected onto real footage of seven hand motions. Presses, oblique and axial dome loading, bending, sliding, pinching and grasping](figures/white-glove-actions.gif)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/figures/white-glove-actions.mp4)
 
-**GS162 · record0 · selected sequence** — In 29 consecutive frames (zero-based F514–542), a gloved finger presses three times from the tip toward the middle of the sleeve. The clip keeps the original sampling intervals. The side view is for inspection. This manual recording was excluded from training and model selection.
+**[Download the full-resolution MP4 · 20.11 s](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/figures/white-glove-actions.mp4)** · [Source frames, timing and predicted peaks](evidence/white-glove-action-frames.csv) · [All 1,087 evaluation frames](evidence/white-glove-evaluation.csv)
 
-The mean absolute side-view edge displacement error is **2.56 px** across 2,266 valid samples in this excerpt. Across the annotated portions of the 1,087-frame recording the same metric is 3.29 px for single-finger presses, 15.37 px for opposing pinches and 13.26 px for grasps. This single-finger example cannot establish 3D contact depth or the position of individual fingers in a grasp. [Clip timing](evidence/white-glove-frames.csv) · [Full-recording evaluation](evidence/white-glove-evaluation.csv)
+**The cyan grid on the side video is a projection of the same 3,649-vertex prediction shown in the center.** Above left is the endoscope input. Below it is a second view of the predicted tip. Watch the indentation travel toward the base twice, then compare the upper and lower sides during the two pinches.
+
+The side camera is for visual checks only. We compensate for mount motion and use a fixed, approximate projection. On bright areas, including the glove, orange dots trace the predicted outline so the hand stays visible. The outline can depart from the real surface. Each trace shows peak predicted inward motion in model mm. The seven excerpts preserve the original sampling intervals to 0.01 s within each cut.
+
+| Start | Action | Endoscope frames (zero-based) |
+|---:|---|---:|
+| 0.00 s | Three presses along the finger | 514–542 |
+| 3.30 s | Oblique loading on the dome | 556–575 |
+| 5.70 s | Axial push on the rounded tip | 582–606 |
+| 8.61 s | Deep bend from above | 622–640 |
+| 11.01 s | Two long slides from tip toward base | 723–755 |
+| 14.72 s | Two opposed pinches | 789–810 |
+| 17.01 s | Multi-finger grasp, bending and release | 966–992 |
+
+**GS162 · record0** — 175 frames selected from one manual recording excluded from training and model selection. The mesh responds to opposing pressure, but reproduces the two indentations unevenly. Occlusion prevents direct validation of hidden contact locations and indentation depths. Across the annotated portions of the entire recording, mean absolute side-view edge displacement errors were 3.29 px for single presses, 15.37 px for pinches and 13.26 px for grasps, weighted by valid edge samples. [Short single-finger replay](figures/white-glove.gif) · [Short clip timing](evidence/white-glove-frames.csv)
 
 ## Test rig and sensor
 
@@ -30,7 +44,7 @@ The mean absolute side-view edge displacement error is **2.56 px** across 2,266 
 
 A rotates the specimen around its long axis. B tilts the finger relative to the vertical E02 indenter, which has a tip radius of 2.5 mm. The side projection on the right shows A = 0° and B = 60° with the fixture omitted. Clearance is illustrative.
 
-A black silicone sleeve fits over a textured, hollow silicone core. The flared end is stretched and bonded to the housing by hand. An overhead OAK-D-S2-FF records stereo images. The endoscope and the side camera each record at 1280 × 720. [Fabrication and imaging details in §2.1](paper/README.md#hardware)
+A hollow, textured silicone core (Shore A 40) sits inside a black silicone sleeve (Shore A 0). The flared sleeve is stretched by hand and bonded to the housing. A 3.5 mm N735 endoscope module uses an OV9734 sensor and a lens marketed as the 140° “distortion-free” option. Installed field of view and residual distortion were not independently measured. The endoscope and side camera each record at 1280 × 720. The overhead OAK-D-S2-FF records stereo images. [Fabrication and imaging details in §2.1](paper/README.md#hardware)
 
 ## What the external views supervise
 
