@@ -1,83 +1,107 @@
-# VTouch · 软触觉指的三维形变重建
+**English** / [简体中文](README.zh-CN.md)　·　[Paper draft](paper/README.md)　·　[Word draft (Chinese)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[Supplementary methods (Chinese HTML)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
 
-**一个内部相机，持续输出外套上 3,649 个材料顶点的三维位移。** 左侧是内镜预览，中间是预测表面，右侧是用于核对的实拍。模型接收内镜空载参考和后续图像提取的特征，无需输入触点所在区域、触头指令、角度或外部画面。
+# VTouch · Large 3D deformations from one internal camera
 
-![内镜输入、三维预测与多视角实拍同步回放](figures/hero.gif)
+**One endoscope tracks the motion of 3,649 material vertices on a soft tactile finger.** As the finger bends and indents, the model estimates the displacement of its outer sleeve from the inner texture. It uses an unloaded reference and the internal image sequence. No contact region, actuator command, angle or external view is supplied at inference.
 
-**GS162 · 倾角留出 75°**　动作 156 的全部 42 个同步时刻。虚线标出空载轮廓，颜色表示法向内移。按记录时钟播放，保留一次 0.6 s 采样间隔。曲线读数为预测量，单位是模型毫米。见 [样例复算](model/README.md)。
+![Endoscopic input, reconstructed 3D surface and external camera views on the same timeline](figures/hero.gif)
 
-[实验下载与演示](https://github.com/googo2025/VTouch-Large-Deformation/releases/tag/v1.0.0)　[研究历程](archive/HISTORY.md)　[270 条核查记录](evidence/all_audits.csv)　[分组留出](evidence/protocols.csv)
+**GS162 · held-out 75° tilt** — All 42 synchronized samples of action 156. The dashed line marks the unloaded shape. Color and the trace show predicted inward displacement along the unloaded normals in model mm. Playback preserves the recorded timing, including a 0.6 s gap. [Reproduce this example](model/README.md)
 
-## 试验台与加载方向
+[Data and demos](https://github.com/googo2025/VTouch-Large-Deformation/releases/tag/v1.0.0) · [Research history](archive/HISTORY.md) · [270 audit records](evidence/all_audits.csv) · [Holdout results](evidence/protocols.csv)
 
-![双轴调姿工装与 E02 半球触头的 CAD 装配示意](figures/rig.png)
+## How large were the deformations?
 
-A 控制试件的周向角，B 控制指轴的倾角。E02 触头沿机器竖直方向加载，球头半径 2.5 mm。右图省略了夹具，展示 A 0°、B 60° 的侧向投影。图中间距仅供示意。内镜沿空腔观察内芯纹路，上方双目和侧视记录外套运动，外部相机不参与部署推理。
+In **11 cylinder recordings** with local 3D labels, the external vision teacher estimated peak inward motion of **9.68–11.58 model mm**, or **55.3–66.2% of the unloaded radius**. When entire recordings were held out, predicted and teacher peaks differed by **0.466 model mm** on average in absolute value. Fixing the frame and vertex at the teacher peak gave a mean absolute inward difference of 0.704 model mm.
 
-## 从外部多视角得到哪些监督
+Nominal actuator travel ranged from 0 to 25 mm across 528 cylinder recordings. The 11 labeled runs all used 15 mm. Inward motion includes bending and local indentation. Motion of at least half the radius occurred in 384 of 1,625 dynamic frames and accounted for 2,438 of 816,083 valid vertex–frame pairs. [Peaks by recording](evidence/strata/peaks_by_video.csv) · [Errors by displacement band](evidence/strata/strata_summary.csv)
 
-![双目和侧视对照的局部教师，T28](figures/teacher.gif)
+## Strong generalization test · White-glove video
 
-**T28 · 外部重建**　15 个实际采样时刻。左右目约束表面可见部分的三维材料运动，侧视补充下缘与单视角材料点的二维投影。外套上的点跨帧绑定在同一三角面上。图中轮廓随可见性重新计算，触头遮挡处不补成实测。左下角曲线表示最大总位移。这个历史教师示例展示了标签如何产生。
+![A gloved finger presses and releases three times. Internal input, predicted mesh and side view are synchronized.](figures/white-glove.gif)
 
-## 同一材料网格如何随按压运动
+**GS162 · record0 · selected sequence** — In 29 consecutive frames (zero-based F514–542), a gloved finger presses three times from the tip toward the middle of the sleeve. The clip keeps the original sampling intervals. The side view is for inspection. This manual recording was excluded from training and model selection.
 
-![圆柱按压，内镜与侧视实拍](figures/cylinder.gif)
+The mean absolute side-view edge displacement error is **2.56 px** across 2,266 valid samples in this excerpt. Across the annotated portions of the 1,087-frame recording the same metric is 3.29 px for single-finger presses, 15.37 px for opposing pinches and 13.26 px for grasps. This single-finger example cannot establish 3D contact depth or the position of individual fingers in a grasp. [Clip timing](evidence/white-glove-frames.csv) · [Full-recording evaluation](evidence/white-glove-evaluation.csv)
 
-**B12 · 圆柱按压**　20 个精选时刻。这里展示较早的 GS141，右下角把预测结果叠回独立侧视图。曲线表示最大法向内移，与上图的总位移定义不同。不同录像的视角、色标和动作均有差异，不宜凭这三段动画比较版本精度。
+## Test rig and sensor
 
-## 训练与推理如何衔接
+![CAD assembly of the two-axis fixture and E02 hemispherical indenter](figures_en/rig.png)
 
-1. **建立教师。** 以空载外套为材料坐标，按时钟和动作配对。圆柱组先用上一帧初始化，每个活动帧做 4 次几何更新，再将全段活动帧联立，进行 5 轮迭代重加权的稀疏 Gauss–Newton 求解。网格附着高斯提供双目灰度残差。11 条录像中有 10 条另行修正压痕肩部。可靠的双目点提供三维运动，单视角提供二维监督，触头遮挡处保留缺失。[观测覆盖](evidence/coverage.json) · [教师流程矢量图](figures/teacher_flow.svg)
+A rotates the specimen around its long axis. B tilts the finger relative to the vertical E02 indenter, which has a tip radius of 2.5 mm. The side projection on the right shows A = 0° and B = 60° with the fixture omitted. Clearance is illustrative.
 
-![从外部相机生成训练监督和留出观测](figures/teacher_flow.png)
+A black silicone sleeve fits over a textured, hollow silicone core. The flared end is stretched and bonded to the housing by hand. An overhead OAK-D-S2-FF records stereo images. The endoscope and the side camera each record at 1280 × 720. [Fabrication and imaging details in §2.1](paper/README.md#hardware)
 
-2. **仅用内镜恢复网格。** 当前图像与压前图像给出纹路位移，跨阈值插值得到的两项初压统计量进入共享编码器。首次达到阈值的实际帧还参与轴向和周向两个位置参数的融合。一个共享网络预测 32 个参数，解码到固定拓扑。读者可以在 [field.py](model/field.py) 查看坐标变换和位移公式。[推理流程矢量图](figures/model_flow.svg)
+## What the external views supervise
 
-![由内镜估计共享形变参数并计算完整网格](figures/model_flow.png)
+![T28 multiview teacher reconstruction](figures/teacher.gif)
 
-3. **分开训练与回测。** 按整段录像、工位、周向角或倾角划分训练和测试。工位划分有部分动作来自同一长录像，训练和测试帧段无重叠。不同划分复用同一实验平台，均为开发期回测。[分折核查](evidence/fold_audit.csv) · [训练流程矢量图](figures/fold_flow.svg)
+**T28 · external reconstruction** — 15 recorded samples. The stereo pair constrains visible 3D marker motion. The side camera supplies the lower edge and 2D marker displacements. Each marker stays bound to one reference triangle. Visibility determines which contours enter the fit, leaving the occluded area unmeasured. The lower-left trace shows peak total displacement. This earlier replay illustrates how teachers were built.
 
-![分折训练、冻结模型及留出动作评分](figures/fold_flow.png)
+## Following the same material surface
 
-## 复算一个完整动作
+![Cylinder loading with endoscopic input and an independent side view](figures/cylinder.gif)
 
-在安装了 NumPy 和 CPU 版 PyTorch 的环境里，从仓库根目录运行
+**B12 · cylinder loading** — 20 selected samples from the earlier GS141 model. The lower-right panel projects its prediction into the side view. The trace measures peak inward motion along the rest normals. The recordings show different actions, viewpoints and quantities, so their colors alone cannot be used to rank models.
+
+## From training observations to inference
+
+### 1. Fit the external teacher
+
+Synchronize recordings and bind observations to the unloaded sleeve. For cylinder trials, initialize each active frame from the preceding frame and take four geometric updates. Then fit all active frames jointly with five iterations of reweighted sparse Gauss–Newton. Mesh-attached Gaussians provide stereo intensity residuals. A local correction refines the indentation shoulders in 10 of 11 recordings. [Observation coverage](evidence/coverage.json) · [Vector diagram](figures_en/teacher_flow.svg)
+
+![External views, local supervision and held-out evidence](figures_en/teacher_flow.png)
+
+### 2. Infer the mesh from the endoscope
+
+Reference and current images supply texture motion. Two statistics interpolated at onset enter a shared encoder. The first measured frame at or above threshold also contributes to the axial and angular coordinates. The network predicts 32 parameters that decode to a fixed mesh. [Displacement equations in code](model/field.py) · [Vector diagram](figures_en/model_flow.svg)
+
+![Internal images to the full mesh](figures_en/model_flow.png)
+
+### 3. Evaluate grouped holdouts
+
+Hold out entire recordings, stations, azimuths or tilts. Some actions in the station split share a long recording across folds but use disjoint frame intervals. All protocols reuse the same experimental platform. [Fold audit](evidence/fold_audit.csv) · [Vector diagram](figures_en/fold_flow.svg)
+
+![Grouped training and evaluation](figures_en/fold_flow.png)
+
+## Replay one complete action
+
+With NumPy and CPU PyTorch installed, run this from the repository root.
 
 ```bash
 python -B model/replay.py
 ```
 
-示例从 42 × 448 的已提取内镜特征开始，解码为 42 × 3,649 × 3 的位移数组，再读入回放存档进行比较。附有倾角折和三个整录像折的数值权重、模板及来源摘要。复现成功说明计算与存档吻合。设备精度须另用外部测量评价。
+The example starts with 42 × 448 precomputed internal features, decodes a 42 × 3,649 × 3 displacement array and compares it with the archived output. The repository includes weights for the example tilt fold and three recording folds, the template and provenance notes. Matching the archive verifies the calculation. Physical accuracy needs independent observations.
 
-## 原始记录和统计
+## Data and historical results
 
-| 下载内容 | 范围 | 核查入口 |
+| Download | Contents | Details |
 |---|---|---|
-| [精选交互演示](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_selected.zip) | 27 个同帧模型选项、半球、圆柱、白手套及早期教师，200 张历史表 | [解压并运行](archive/demo_README.md) |
-| [圆柱数值记录](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_body_raw_528.zip) | 14 个计划，528 条录像索引，76,328 个内镜时间戳 | [范围](archive/BODY_README.md)和[逐条索引](archive/BODY_INDEX.csv) |
-| [半球数值记录](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_raw_cap.zip) | 425 个计划动作，387 个入组，240 个纳入常规压入评分 | [纳入与排除](archive/CAP_README.md) |
-| [统一参考复核表](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_statistics.zip) | 逐点及逐录像结果、参考系、消融与结构对照 | [同点比较](evidence/triplets.csv)和[参考修正](evidence/replay.csv) |
-| [方法与代码](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/history.zip)及八卷历史表 | 408 个文档、3,554 个代码条目、3,116 份 CSV、568 份 JSON | [来源索引](archive/HISTORY_INDEX.csv)和[文件校验](archive/HISTORY_CHECKS.json) |
+| [Selected interactive demos](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_selected.zip) | 27 synchronized model options, cap and cylinder loading, glove replays, earlier teachers and 200 historical tables | [Offline instructions](archive/demo_README.md) |
+| [Cylinder records](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_body_raw_528.zip) | 14 plans, 528 recordings, 76,328 endoscope timestamps | [Scope](archive/BODY_README.md) · [Index](archive/BODY_INDEX.csv) |
+| [Cap records](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_raw_cap.zip) | 425 planned actions, 387 included, 240 in the main loading evaluation | [Selection criteria](archive/CAP_README.md) |
+| [Reanalysis](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/VTouch_statistics.zip) | Per-marker and per-recording results, reference frames and ablations | [Matched comparisons](evidence/triplets.csv) · [Reference corrections](evidence/replay.csv) |
+| [Methods and code](https://github.com/googo2025/VTouch-Large-Deformation/releases/download/v1.0.0/history.zip) and eight historical data volumes | 408 documents, 3,554 code entries, 3,116 CSVs and 568 JSON files | [Index](archive/HISTORY_INDEX.csv) · [Checks](archive/HISTORY_CHECKS.json) |
 
-数值包保留帧编号、时间戳、标定和实验关联，部分文件按列提取或去除设备标识。原视频只提供精选回放，原始设备指令、凭据及封存试次未收录。旧方法按当时的统计口径保存。复用的基线和不同随机初始化不构成独立样本。
+The numerical archives preserve frame IDs, timestamps, calibration and trial associations. Some records are column extracts or have device identifiers removed. Video is limited to selected replays. Raw device commands, credentials and sealed trials are excluded. Earlier experiments retain their original metrics. Reused baselines and random seeds are not independent samples.
 
-## 如何解释精度
+## How to read the 3D errors
 
-同一时刻、同一材料点上，三维位移差按向量相减后取欧氏长度，再按点次平均。下表采用整段录像留出。单位为模型毫米。
+At the same time and material point, subtract the two 3D displacement vectors and average the Euclidean lengths of the differences. All entries below use whole-recording holdout and model mm.
 
-| 测量位置 | 点次 | 教师对双目 | 内镜对双目 | 内镜对教师 |
+| Matched observations | Pairs | Teacher vs. stereo | Endoscope vs. stereo | Endoscope vs. teacher |
 |---|---:|---:|---:|---:|
-| 圆柱组两个留出标记 | 2,565 | 0.726 | 0.754 | 0.147 |
-| 半球按压组所有共同标记 | 15,603 | 0.250 | 0.316 | 0.283 |
-| 上行中落在半球表面的部分 | 181 | 0.343 | 0.429 | 0.435 |
+| Two withheld cylinder markers | 2,565 | 0.726 | 0.754 | 0.147 |
+| All shared markers in the cap loading group | 15,603 | 0.250 | 0.316 | 0.283 |
+| Subset physically on the cap | 181 | 0.343 | 0.429 | 0.435 |
 
-半球表面共同点来自两条录像，集中在交界附近。冠顶最后 5 模型毫米缺少直接三维漆点。双目观测受三角化、时序和配准影响，完整输出与独立测量覆盖必须分开。B60° 只在夹座位姿可靠时做动态修正，B45°、B75° 保留原参考。白手套用于自由手势回放，不参与主表训练和选模。
+On-cap markers came from two recordings near the junction. The distal 5 model mm of the cap lack direct 3D markers. Stereo observations depend on triangulation, timing and registration. At B = 60° dynamic correction requires a reliable clamp pose. At 45° and 75° we retain the unloaded reference. Only observed regions can be assessed directly.
 
-## 连续按压与逐录像差异
+## Repeated loading and variation across recordings
 
-![连续三次按压的逐帧局部峰值及11条录像峰值差](figures/peak_trace.png)
+![Three presses in one recording and peak differences in all eleven recordings](figures_en/peak_trace.png)
 
-左图取 11 条圆柱录像按全段峰值绝对差排序的中位录像（1272）。两条曲线分别取各帧共同有效区域内的最大法向内移，缺测处断开。右图对每条录像分别取两条曲线各自的最大值再计算绝对差。单位为模型毫米。这里只比较有教师覆盖的位置。
+The left panel shows recording 1272, the median of 11 when ranked by absolute peak difference. Both traces take the maximum normal inward displacement on the common support at each frame. Gaps indicate missing data. The right panel compares independent maxima within each recording, in model mm.
 
-[逐帧数据](evidence/strata/peaks_by_frame.csv) · [逐录像数据](evidence/strata/peaks_by_video.csv) · [矢量图](figures/peak_trace.svg) · [绘图脚本](diagram.py)（使用 NumPy、Pandas、Pillow 及微软雅黑字体）
+[Frame data](evidence/strata/peaks_by_frame.csv) · [Recording data](evidence/strata/peaks_by_video.csv) · [Vector plot](figures_en/peak_trace.svg) · [Plotting script](figures_en/diagram_en.py)

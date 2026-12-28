@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="850" viewBox="0 0 1280 850"><rect width="100%" height="100%" fill="white"/>
+<rect x="6" y="7" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="192.0" y="44.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="262.500" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Endoscopic images</text>
+<text x="192.0" y="87.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="312.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Unloaded and current frames</text>
+<text x="192.0" y="124.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="301.969" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Crop, convert to gray, resize</text>
+<rect x="454" y="7" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="640.0" y="44.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="202.469" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Texture motion</text>
+<text x="640.0" y="87.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="350.477" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Two-way flow and intensity shifts</text>
+<text x="640.0" y="124.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="250.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">14 rings × 24 directions</text>
+<rect x="902" y="7" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="1088.0" y="44.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="163.500" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">448 features</text>
+<text x="1088.0" y="87.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="348.977" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Ring means, flow, intensity shifts</text>
+<text x="1088.0" y="124.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="336.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Dominant angle and magnitude</text>
+<polyline points="378,74 451,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="451,74 436.5070831249884,82.8856828918212 436.5070831249884,65.1143171081788"/>
+<polyline points="826,74 899,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="899,74 884.5070831249884,82.8856828918212 884.5070831249884,65.1143171081788"/>
+<polyline points="1088,142 1088,190" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1088,190 1079.1143171081787,175.5070831249884 1096.8856828918213,175.5070831249884"/>
+<rect x="902" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="1088.0" y="230.18" font-family="Arial, Liberation Sans, sans-serif" font-size="27" textLength="345.000" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Current and onset features</text>
+<text x="1088.0" y="273.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="331.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Store at first threshold crossing</text>
+<text x="1088.0" y="310.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="338.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Clear below the lower threshold</text>
+<rect x="454" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="640.0" y="230.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="211.000" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Shared encoder</text>
+<text x="640.0" y="273.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="294.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Align angles, share weights</text>
+<text x="640.0" y="310.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="268.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">2 layers × 240 SiLU units</text>
+<rect x="6" y="193" width="372" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="192.0" y="230.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="297.500" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Center position fusion</text>
+<text x="192.0" y="273.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="338.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Fuse axial position and azimuth</text>
+<text x="192.0" y="310.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="285.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Keep other current outputs</text>
+<polyline points="902,260 830,260" fill="none" stroke="#026e68" stroke-width="3"/>
+<polygon fill="#026e68" points="830,260 844.4929168750116,251.1143171081788 844.4929168750116,268.8856828918212"/>
+<polyline points="454,260 382,260" fill="none" stroke="#026e68" stroke-width="3"/>
+<polygon fill="#026e68" points="382,260 396.4929168750116,251.1143171081788 396.4929168750116,268.8856828918212"/>
+<polyline points="192,328 192,369" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="192,369 183.1143171081788,354.5070831249884 200.8856828918212,354.5070831249884"/>
+<rect x="6" y="372" width="1268" height="63" fill="#122f43" stroke="#122f43" stroke-width="2"/>
+<text x="640" y="410.84" font-family="Arial, Liberation Sans, sans-serif" font-size="26" textLength="1147.000" lengthAdjust="spacingAndGlyphs" fill="white" font-weight="700" text-anchor="middle">32 parameters drive the surface. The indentation center moves smoothly across the junction.</text>
+<polyline points="192,435 192,477" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="192,477 183.1143171081788,462.5070831249884 200.8856828918212,462.5070831249884"/>
+<polyline points="640,435 640,477" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,477 631.1143171081787,462.5070831249884 648.8856828918211,462.5070831249884"/>
+<polyline points="1088,435 1088,477" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1088,477 1079.1143171081787,462.5070831249884 1096.8856828918213,462.5070831249884"/>
+<rect x="6" y="480" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="192.0" y="517.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="314.000" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Global deformation · 18</text>
+<text x="192.0" y="560.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="285.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">4 spatial basis vectors · 12</text>
+<text x="192.0" y="597.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="312.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Bending, twist, ovalization · 6</text>
+<rect x="454" y="480" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="640.0" y="517.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="273.000" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Local indentation · 8</text>
+<text x="640.0" y="560.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="266.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Center (2) and widths (2)</text>
+<text x="640.0" y="597.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="346.492" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Depth (1) and direction offset (3)</text>
+<rect x="902" y="480" width="372" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="1088.0" y="517.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="324.000" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Surroundings and tip · 6</text>
+<text x="1088.0" y="560.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="320.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Broad kernel displacement · 3</text>
+<text x="1088.0" y="597.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="159.484" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Tip residual · 3</text>
+<polyline points="192,615 192,654" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="192,654 183.1143171081788,639.5070831249884 200.8856828918212,639.5070831249884"/>
+<polyline points="640,615 640,654" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="640,654 631.1143171081787,639.5070831249884 648.8856828918211,639.5070831249884"/>
+<polyline points="1088,615 1088,654" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="1088,654 1079.1143171081787,639.5070831249884 1096.8856828918213,639.5070831249884"/>
+<rect x="6" y="657" width="1268" height="63" fill="#026e68" stroke="#026e68" stroke-width="2"/>
+<text x="640" y="695.84" font-family="Arial, Liberation Sans, sans-serif" font-size="26" textLength="1094.500" lengthAdjust="spacingAndGlyphs" fill="white" font-weight="700" text-anchor="middle">Sum fields, rotate back, zero the base, check face orientation → 3,649 × 3 displacements.</text>
+<polyline points="332,720 332,763" fill="none" stroke="#a74618" stroke-width="3"/>
+<polygon fill="#a74618" points="332,763 323.1143171081788,748.5070831249884 340.8856828918212,748.5070831249884"/>
+<polyline points="965,720 965,763" fill="none" stroke="#026e68" stroke-width="3"/>
+<polygon fill="#026e68" points="965,763 956.1143171081787,748.5070831249884 973.8856828918211,748.5070831249884"/>
+<rect x="6" y="766" width="616" height="74" fill="#fff1df" stroke="#a74618" stroke-width="2"/>
+<text x="314" y="809.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="547.477" lengthAdjust="spacingAndGlyphs" fill="#a74618" font-weight="700" text-anchor="middle">Training loss from local labels and fixture priors</text>
+<rect x="658" y="766" width="616" height="74" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="966" y="809.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="582.500" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Inference adds displacements to unloaded vertices</text>
+</svg>

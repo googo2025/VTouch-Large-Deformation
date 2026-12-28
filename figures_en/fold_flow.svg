@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360"><rect width="100%" height="100%" fill="white"/>
+<rect x="6" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="198.0" y="43.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="208.477" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Training subset</text>
+<text x="198.0" y="86.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="331.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Endoscopic features and mesh</text>
+<text x="198.0" y="123.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="354.492" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Available labels and fixture priors</text>
+<rect x="448" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="640.0" y="43.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="178.000" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Joint training</text>
+<text x="640.0" y="86.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="347.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">32 initial + 16 fine-tuning epochs</text>
+<text x="640.0" y="123.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="318.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Fit mesh to valid observations</text>
+<rect x="890" y="6" width="384" height="135" fill="#edf4fa" stroke="#1d5279" stroke-width="2"/>
+<text x="1082.0" y="43.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="288.500" lengthAdjust="spacingAndGlyphs" fill="#1d5279" font-weight="700" text-anchor="middle">Freeze the fold model</text>
+<text x="1082.0" y="86.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="355.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Fix encoder and decoder weights</text>
+<text x="1082.0" y="123.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="320.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Forward pass only at test time</text>
+<polyline points="390,74 445,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="445,74 430.5070831249884,82.8856828918212 430.5070831249884,65.1143171081788"/>
+<polyline points="832,74 887,74" fill="none" stroke="#4d6775" stroke-width="3"/>
+<polygon fill="#4d6775" points="887,74 872.5070831249884,82.8856828918212 872.5070831249884,65.1143171081788"/>
+<rect x="6" y="213" width="384" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="198.0" y="250.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="219.500" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Held-out actions</text>
+<text x="198.0" y="293.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="352.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Reference and endoscopic video</text>
+<text x="198.0" y="330.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="261.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">No angle or travel inputs</text>
+<rect x="448" y="213" width="384" height="135" fill="#e7f5f1" stroke="#026e68" stroke-width="2"/>
+<text x="640.0" y="250.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="289.000" lengthAdjust="spacingAndGlyphs" fill="#026e68" font-weight="700" text-anchor="middle">Out-of-fold prediction</text>
+<text x="640.0" y="293.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="353.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Use the frozen model for this fold</text>
+<text x="640.0" y="330.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="305.000" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Predict all vertices per frame</text>
+<rect x="890" y="213" width="384" height="135" fill="#fff1df" stroke="#a74618" stroke-width="2"/>
+<text x="1082.0" y="250.52" font-family="Arial, Liberation Sans, sans-serif" font-size="28" textLength="104.000" lengthAdjust="spacingAndGlyphs" fill="#a74618" font-weight="700" text-anchor="middle">Scoring</text>
+<text x="1082.0" y="293.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="319.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Match by time and material ID</text>
+<text x="1082.0" y="330.16" font-family="Arial, Liberation Sans, sans-serif" font-size="24" textLength="344.500" lengthAdjust="spacingAndGlyphs" fill="#122f43" font-weight="400" text-anchor="middle">Compare to teacher and images</text>
+<polyline points="390,281 445,281" fill="none" stroke="#026e68" stroke-width="3"/>
+<polygon fill="#026e68" points="445,281 430.5070831249884,289.8856828918212 430.5070831249884,272.1143171081788"/>
+<polyline points="832,281 887,281" fill="none" stroke="#a74618" stroke-width="3"/>
+<polygon fill="#a74618" points="887,281 872.5070831249884,289.8856828918212 872.5070831249884,272.1143171081788"/>
+<polyline points="1082,141 1082,176 640,176 640,209" fill="none" stroke="#1d5279" stroke-width="3"/>
+<polygon fill="#1d5279" points="640,209 631.1143171081787,194.5070831249884 648.8856828918211,194.5070831249884"/>
+</svg>
