@@ -1,4 +1,4 @@
-[项目主页](../README.zh-CN.md) · [English](README.md) / **简体中文** · [下载中文 Word 初稿](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx) · [补充方法（HTML）](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
+[项目主页](../README.zh-CN.md) · [English](README.md) / **简体中文** · [下载中文 Word 初稿](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[英文 Word](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_EN.docx) · [补充方法（HTML）](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
 
 # 局部多视角监督下柔性触觉指的单内镜三维大形变重建
 

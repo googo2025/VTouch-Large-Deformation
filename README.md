@@ -1,4 +1,4 @@
-**English** / [简体中文](README.zh-CN.md)　·　[Paper draft](paper/README.md)　·　[Word draft (Chinese)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[Supplementary methods (Chinese HTML)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
+**English** / [简体中文](README.zh-CN.md)　·　[Paper draft](paper/README.md)　·　[English Word draft](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_EN.docx)　·　[Chinese Word draft](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[Supplementary methods (Chinese HTML)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
 
 # VTouch · Large 3D deformations from one internal camera
 

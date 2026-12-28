@@ -1,4 +1,4 @@
-[English](README.md)　/　**简体中文**　·　[论文初稿](paper/README.zh-CN.md)　·　[中文 Word](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[补充方法 HTML](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
+[English](README.md)　/　**简体中文**　·　[论文初稿](paper/README.zh-CN.md)　·　[中文 Word](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx)　·　[英文 Word](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_EN.docx)　·　[补充方法 HTML](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
 
 # VTouch · 单内镜重建柔性触觉指的三维大形变
 

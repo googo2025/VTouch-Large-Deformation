@@ -1,4 +1,4 @@
-[Project](../README.md) · **English** / [简体中文](README.zh-CN.md) · [Chinese Word draft](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx) · [Supplementary methods in Chinese (HTML)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
+[Project](../README.md) · **English** / [简体中文](README.zh-CN.md) · [English Word draft](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_EN.docx)　·　[Chinese Word draft](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Draft_CN.docx) · [Supplementary methods in Chinese (HTML)](https://github.com/googo2025/VTouch-Large-Deformation/raw/refs/heads/main/paper/VTouch_Supplement.html)
 
 # Reconstructing large 3D deformations of a soft tactile finger from a single internal camera using local multiview supervision
 
